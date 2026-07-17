@@ -1,0 +1,33 @@
+/* THE BOSE BOYS — site footer, four bands */
+.bbfoot{background:var(--ink2);border-top:1px solid rgba(201,168,76,.16);margin-top:70px;padding:96px 56px 40px;position:relative;z-index:75}
+.bbfoot .fwrap{max-width:1320px;margin:0 auto}
+.bbfoot .fded{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding-bottom:44px;border-bottom:1px solid rgba(239,231,214,.1)}
+.bbfoot .fded .frow{display:flex;align-items:center;gap:16px}
+.bbfoot .fded img{width:54px;height:54px;opacity:.92}
+.bbfoot .fded .wm{font-family:'Cinzel',serif;font-weight:700;letter-spacing:.3em;color:var(--gold-bright);font-size:16px}
+.bbfoot .fded .ln{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--warm);font-size:17px;max-width:560px;line-height:1.55}
+.bbfoot .fded .satya{font-family:'Noto Serif Devanagari',serif;color:var(--gold);font-size:19px;opacity:.85}
+.bbfoot .fded .satya i{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--muted);font-size:15px;margin-left:10px}
+.bbfoot .fmap{display:grid;grid-template-columns:repeat(6,1fr);gap:26px;padding:44px 0;border-bottom:1px solid rgba(239,231,214,.1)}
+.bbfoot .fmap h4{font-family:'Cinzel',serif;letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:var(--gold);margin-bottom:15px;font-variant:small-caps}
+.bbfoot .fmap ul{list-style:none;margin:0;padding:0}
+.bbfoot .fmap li{margin-bottom:10px}
+.bbfoot .fmap li a{font-family:'Cormorant Garamond',serif;font-size:15.5px;color:var(--warm);transition:color .2s;text-decoration:none}
+.bbfoot .fmap li a:hover{color:var(--gold-bright)}
+.bbfoot .fmap li .fut{font-family:'DM Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:.08em;margin-left:6px}
+.bbfoot .fdis{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap;padding:40px 0;border-bottom:1px solid rgba(239,231,214,.1)}
+.bbfoot .fdis .dcopy h5{font-family:'Cinzel',serif;letter-spacing:.22em;text-transform:uppercase;font-size:13px;color:var(--gold-bright);margin-bottom:8px}
+.bbfoot .fdis .dcopy p{font-family:'Cormorant Garamond',serif;font-size:16.5px;color:var(--warm);max-width:520px;line-height:1.5;margin:0}
+.bbfoot .dform{display:flex;gap:10px;flex-wrap:wrap}
+.bbfoot .dform input{background:rgba(18,16,23,.9);border:1px solid rgba(239,231,214,.22);border-radius:3px;color:var(--paper);font-family:'Cormorant Garamond',serif;font-size:16px;padding:12px 14px;min-width:240px}
+.bbfoot .dform input:focus{outline:none;border-color:var(--gold)}
+.bbfoot .dform button{background:var(--gold);border:0;border-radius:3px;color:#120f08;font-family:'Cinzel',serif;font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;padding:12px 22px;cursor:pointer;transition:filter .2s}
+.bbfoot .dform button:hover{filter:brightness(1.12)}
+.bbfoot .dform .dok{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-bright);font-size:16px;align-self:center}
+.bbfoot .fcol{padding-top:26px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.bbfoot .fcol p{font-family:'DM Mono',monospace;font-size:11px;color:#6f6b61;letter-spacing:.02em;line-height:1.8;margin:0;max-width:720px}
+.bbfoot .fcol a{color:#8f8a7d;text-decoration:none}
+.bbfoot .fcol a:hover{color:var(--gold-bright)}
+.bbfoot .fcol .cr{font-family:'DM Mono',monospace;font-size:11px;color:#5b5750;text-align:right}
+@media(max-width:1060px){.bbfoot .fmap{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.bbfoot{padding:64px 24px 32px}.bbfoot .fmap{grid-template-columns:repeat(2,1fr)}}

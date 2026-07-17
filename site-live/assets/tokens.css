@@ -1,0 +1,23 @@
+/* THE BOSE BOYS — ratified design tokens (Turn 3 freeze). 
+   Single source of truth. Changes require an explicit UNLOCK: instruction. */
+:root{
+  /* surfaces — two-surface system: cool house chrome, warm reading rooms */
+  --ink:#08070b; --ink2:#0b0a0f; --panel:#121017;
+  --ink-warm:#100d09; --panel-warm:#15110a;
+  /* text */
+  --paper:#efe7d6; --warm:#cfc7b6; --warm-2:#d8d0bf; --muted:rgba(239,231,214,.5);
+  /* accents — gold roles: --gold structure, --gold-bright emphasis text, --gold-halo glow only */
+  --gold:#c9a84c; --gold-bright:#e9c765; --goldb:#e9c765; --gold-halo:#e7cd7e;
+  --red:#d6584f;
+  /* season spines */
+  --s0:#6b7079; --s1:#b8894a; --s2:#a86a52; --s3:#9f8b4e; --s4:#6f8f6a; --s5:#3fb6a0; --era:var(--s1);
+  /* rules */
+  --rule:rgba(239,231,214,.12); --rule-gold:rgba(201,168,76,.3);
+  /* radii scale */
+  --r-chip:3px; --r-card:5px; --r-panel:10px; --r-unit:14px; --r-pill:999px;
+  /* shadow */
+  --shadow-card:0 22px 34px rgba(0,0,0,.72);
+}
+
+/* Turn 7 — keyboard focus visibility (order 7.2) */
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:2px}

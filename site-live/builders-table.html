@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<!-- saved from url=(0103)file:///Users/saneobserver/Documents/Claude/Projects/Bose%20Boys%20Compiler/bose_periodic_table_v5.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Bose Boys — The Elements Who Engineered India's Sovereignty</title><link rel="stylesheet" href="/assets/tokens.css">
+<meta name="description" content="201 lives on one table. Every builder of modern India placed by the course they ran and the generation they ran it in — touch any tile and a dossier rises.">
+<link rel="canonical" href="https://boseboys.com/builders-table">
+<meta property="og:site_name" content="The Bose Boys">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Bose Boys — The Elements Who Engineered India's Sovereignty">
+<meta property="og:description" content="201 lives on one table. Every builder of modern India placed by the course they ran and the generation they ran it in — touch any tile and a dossier rises.">
+<meta property="og:url" content="https://boseboys.com/builders-table">
+<meta property="og:image" content="https://boseboys.com/assets/og/periodic-table.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon-v3.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32-v3.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon-v3.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #07070e;
+            color: #e8e8f0;
+            font-family: 'Crimson Pro', serif;
+            font-size: 15px;
+            line-height: 1.6;
+            padding: 32px 20px;
+        }
+
+        /* SCREENSAVER STYLES */
+        #screensaver {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: #07070e;
+            overflow: hidden;
+            transition: opacity 0.8s ease;
+        }
+
+        #screensaver.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #kinetic-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+        }
+
+        .kt-word {
+            display: block;
+        }
+
+        .kt-letter {
+            display: inline-block;
+            font-family: 'Playfair Display', serif;
+            font-size: 88px;
+            font-weight: 700;
+            color: #e8e8f0;
+            letter-spacing: -0.02em;
+            animation: ktAppear 0.6s ease forwards;
+            opacity: 0;
+            transition: color 0.5s;
+        }
+
+        .kt-letter.space {
+            width: 30px;
+        }
+
+        @keyframes ktAppear {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .kt-sub {
+            display: block;
+            font-family: 'DM Mono', monospace;
+            font-size: 13px;
+            letter-spacing: 0.15em;
+            color: #c9a227;
+            text-transform: uppercase;
+            margin-top: 20px;
+            opacity: 0;
+            animation: ktAppear 0.6s ease 2s forwards;
+        }
+
+        .ss-card {
+            position: absolute;
+            width: 96px;
+            padding: 12px 10px;
+            border: 1px solid rgba(201,162,39,0.18);
+            border-radius: 6px;
+            background: rgba(255,255,255,0.02);
+            backdrop-filter: blur(4px);
+            opacity: 0.13;
+            text-align: center;
+            animation: floatCard linear infinite;
+            border-top: 2px solid rgba(201,162,39,0.4);
+        }
+
+        @keyframes floatCard {
+            0%,100% { transform: translateY(0) rotate(-1deg); }
+            50% { transform: translateY(-18px) rotate(1deg); }
+        }
+
+        .ss-card-symbol {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #e8e8f0;
+        }
+
+        .ss-card-name {
+            font-family: 'Crimson Pro', serif;
+            font-size: 10px;
+            color: #9a9aaa;
+            margin-top: 4px;
+            line-height: 1.3;
+        }
+
+        .scroll-hint {
+            position: fixed;
+            bottom: 26px;
+            z-index: 210;
+            width: 42px; height: 42px;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(20,18,12,0.72);
+            border: 1px solid rgba(201,162,39,0.4);
+            color: #c9a227;
+            font-family: 'DM Mono', monospace;
+            font-size: 24px; line-height: 1; padding-bottom: 3px;
+            cursor: pointer;
+            border-radius: 50%;
+            backdrop-filter: blur(4px);
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+        .scroll-hint:hover { background: rgba(201,162,39,0.16); border-color: #c9a227; }
+        .scroll-hint.left  { left: 18px;  animation: shNudgeL 2.4s ease-in-out infinite; }
+        .scroll-hint.right { right: 18px; animation: shNudgeR 2.4s ease-in-out infinite; }
+        .scroll-hint.hidden { display: none; }
+        @keyframes shNudgeL { 0%,100%{ transform:translateX(0); opacity:.7; } 50%{ transform:translateX(-5px); opacity:1; } }
+        @keyframes shNudgeR { 0%,100%{ transform:translateX(0); opacity:.7; } 50%{ transform:translateX(5px);  opacity:1; } }
+
+        /* HOVER TOOLTIP */
+        .ht-container {
+            position: fixed;
+            z-index: 100;
+            width: 320px;
+            background: rgba(10,10,20,0.97);
+            border: 1px solid rgba(201,162,39,0.35);
+            border-radius: 6px;
+            overflow: hidden;
+            pointer-events: auto;
+            opacity: 0;
+            transform: translateY(6px) scale(0.97);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.7), 0 0 0 0.5px rgba(201,162,39,0.1);
+            /* Hidden until triggered */
+            visibility: hidden;
+        }
+
+        .ht-container.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            visibility: visible;
+        }
+
+        /* Close button inside tooltip */
+        .ht-close {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            z-index: 10;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(201,162,39,0.3);
+            color: #c9a227;
+            font-family: 'DM Mono', monospace;
+            font-size: 14px;
+            width: 24px;
+            height: 24px;
+            border-radius: 3px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .ht-container.pinned .ht-close {
+            display: flex;
+        }
+
+
+
+        .ht-portrait {
+            width: 100%;
+            height: 130px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .ht-portrait-face{
+            position:absolute; inset:0; z-index:1; background-size:cover; background-position:center 22%;
+            opacity:0; transition:opacity .4s ease;
+        }
+        .ht-portrait-face.show{opacity:1;}
+
+        .ht-scanlines {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.15) 2px, rgba(0,0,0,0.15) 4px);
+            pointer-events: none;
+        }
+
+        .ht-vignette {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            background: radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,0.75) 100%);
+        }
+
+        .ht-monogram {
+            font-family: 'Playfair Display', serif;
+            font-size: 72px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.18);
+            z-index: 1;
+            line-height: 1;
+            letter-spacing: -0.04em;
+            user-select: none;
+        }
+
+        .ht-portrait-era {
+            position: absolute;
+            bottom: 8px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-family: 'DM Mono', monospace;
+            font-size: 8px;
+            letter-spacing: 0.12em;
+            color: rgba(201,162,39,0.7);
+            z-index: 4;
+            text-transform: uppercase;
+        }
+
+        .ht-body {
+            padding: 14px 16px 16px;
+        }
+
+        .ht-header {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .ht-symbol {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: #e8e8f0;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .ht-title-col {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .ht-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 15px;
+            font-weight: 400;
+            color: #e8e8f0;
+            line-height: 1.3;
+        }
+
+        .ht-years {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            color: #8a8a9a;
+            letter-spacing: 0.05em;
+        }
+
+        .ht-course {
+            font-family: 'DM Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #c9a227;
+            margin-bottom: 10px;
+        }
+
+        .ht-divider {
+            height: 1px;
+            background: linear-gradient(to right, rgba(201,162,39,0.4), transparent);
+            margin-bottom: 10px;
+        }
+
+        .ht-horse {
+            font-family: 'Crimson Pro', serif;
+            font-size: 14px;
+            font-style: italic;
+            color: #c8c8d8;
+            line-height: 1.6;
+        }
+
+        /* tooltip: generation + course tags + brand emblems */
+        .ht-meta { display:flex; flex-wrap:wrap; gap:5px; margin-top:12px; }
+        .ht-gen-badge {
+            font-family:'DM Mono',monospace; font-size:8px; letter-spacing:0.08em;
+            text-transform:uppercase; padding:2px 7px; border:1px solid #c9a227;
+            border-radius:3px; background:rgba(0,0,0,0.25);
+        }
+        .ht-course-badge {
+            font-family:'DM Mono',monospace; font-size:8px; letter-spacing:0.06em;
+            text-transform:uppercase; padding:2px 7px; border-radius:3px;
+            color:#f0ead8; opacity:0.92;
+        }
+        .ht-emblems { display:flex; flex-wrap:wrap; gap:5px; margin-top:10px;
+            padding-top:10px; border-top:1px solid rgba(201,162,39,0.18); }
+        .ht-emblem {
+            font-family:'DM Mono',monospace; font-size:8.5px; letter-spacing:0.03em;
+            padding:3px 8px; border:1px solid rgba(201,162,39,0.35);
+            border-radius:999px; color:#d8c98a; background:rgba(201,162,39,0.06);
+        }
+        /* legend: two-axis layout */
+        .legend-tag {
+            font-family:'DM Mono',monospace; font-size:8.5px; letter-spacing:0.14em;
+            text-transform:uppercase; color:rgba(201,162,39,0.55);
+            margin-right:4px; min-width:46px; text-align:right;
+        }
+        .legend-home-icon { display:block; filter:drop-shadow(0 0 4px rgba(201,162,39,0.5)); }
+        .legend-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 6px; margin:0; }
+        .legend-home .legend-swatch { box-shadow:0 0 8px rgba(201,162,39,0.4); }
+        .legend-home span { color:#e8d9a0; }
+
+
+        /* HEADER */
+        /* ══════════ DUAL-TONE: animated title pane (top) ══════════ */
+        :root{
+            --ink:#08070b; --panel:#121017; --gold:#c9a84c; --gold-bright:#e7cd7e;
+            --paper:#efe7d6; --muted:#9a948a; --line:rgba(201,168,76,0.16);
+            --rule:rgba(239,231,214,0.08);
+            --label:'Cinzel',serif; --serif:'Playfair Display',serif;
+            --body:'Cormorant Garamond',serif; --mono:'DM Mono',monospace;
+        }
+        .topPane{
+            position:relative; overflow:hidden;
+            border-bottom:1px solid var(--line);
+            background:
+                radial-gradient(120% 140% at 80% -20%, rgba(201,168,76,0.10), transparent 60%),
+                linear-gradient(180deg, #0d0b12 0%, #08070b 100%);
+            padding:54px 30px 40px;
+        }
+        #paneCanvas{position:absolute; inset:0; width:100%; height:100%; display:block; z-index:0; opacity:0.9;}
+        .topPane-inner{position:relative; z-index:2; max-width:1400px; margin:0 auto; text-align:center;}
+        .pane-eyebrow{
+            font-family:var(--label); font-size:11px; letter-spacing:0.42em;
+            text-transform:uppercase; color:var(--gold);
+            opacity:0.85; margin-bottom:14px;
+        }
+        .title{
+            font-family:var(--serif); font-weight:700;
+            font-size:clamp(40px,5.4vw,76px); line-height:1.02;
+            color:var(--paper); letter-spacing:-0.01em; margin:0 0 12px;
+            text-shadow:0 0 70px rgba(201,168,76,0.22);
+        }
+        .title b{color:var(--gold-bright); font-weight:700;}
+        .subtitle{
+            font-family:var(--body); font-style:italic;
+            font-size:clamp(15px,1.9vw,21px); font-weight:500;
+            color:#d8c7a6; letter-spacing:0.01em; margin:0 auto 26px; max-width:760px;
+            text-transform:none;
+        }
+        /* control rail */
+        .ctrlRail{display:flex; justify-content:center; flex-wrap:wrap; gap:14px; margin-top:8px;}
+        .ctrl{
+            display:inline-flex; align-items:center; gap:11px;
+            font-family:var(--label); font-size:14px; font-weight:600; letter-spacing:0.1em;
+            text-transform:uppercase; color:#e4dcc8;
+            padding:15px 26px; border-radius:14px; cursor:pointer; user-select:none;
+            border:1px solid rgba(201,168,76,0.28); background:rgba(255,255,255,0.03);
+            transition:border-color .2s, background .2s, color .2s, transform .15s, box-shadow .2s;
+        }
+        .ctrl:hover{border-color:rgba(201,168,76,0.6); color:var(--paper); transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,0.35);}
+        .ctrl.active{
+            border-color:rgba(201,168,76,0.85);
+            background:linear-gradient(180deg, rgba(201,168,76,0.18), rgba(201,168,76,0.07));
+            color:var(--gold-bright); box-shadow:0 0 30px rgba(201,168,76,0.22), inset 0 0 18px rgba(201,168,76,0.1);
+        }
+        .ctrl svg{display:block; flex:0 0 auto;}
+        .ctrl .ic{width:22px; height:22px;}
+        /* flyout panel that holds the course / generation chips */
+        .flyout{
+            max-width:1240px; margin:18px auto 0; overflow:hidden;
+            max-height:0; opacity:0; transition:max-height .38s cubic-bezier(.2,.7,.2,1), opacity .28s ease, margin .3s;
+        }
+        .flyout.open{max-height:320px; opacity:1;}
+        .flyout-inner{
+            display:flex; flex-wrap:wrap; justify-content:center; gap:10px;
+            padding:20px; border:1px solid rgba(201,168,76,0.22); border-radius:16px;
+            background:rgba(8,7,11,0.62); backdrop-filter:blur(6px);
+            box-shadow:0 18px 50px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.04);
+        }
+        .legend-caption{
+            text-align:center; font-family:var(--body); font-style:italic; font-size:16px; letter-spacing:0.01em;
+            text-transform:none; color:#cdbf9e;
+            margin:22px auto 0; max-width:780px; min-height:18px;
+        }
+
+        /* legacy .header kept hidden for safety */
+        .header{display:none;}
+        .legend{display:none;}  /* old stacked legend, replaced by flyouts */
+
+        /* ══════════ CHIPS — tactile pills, not fine print ══════════ */
+        .legend-chip {
+            display:inline-flex; align-items:center; gap:8px;
+            font-family:var(--label); font-size:12.5px; font-weight:600; letter-spacing:0.04em;
+            color:#d7cdb6; cursor:pointer; user-select:none; white-space:nowrap;
+            padding:9px 15px; border-radius:999px;
+            border:1px solid rgba(255,255,255,0.10); background:rgba(255,255,255,0.02);
+            transition:background .18s ease, border-color .18s ease, color .18s ease, transform .15s ease, opacity .18s ease;
+        }
+        .legend-chip:hover { background:rgba(255,255,255,0.06); border-color:rgba(201,168,76,0.5); color:var(--paper); transform:translateY(-1px); }
+        .legend-chip.active {
+            background:rgba(201,168,76,0.14); border-color:rgba(201,168,76,0.8);
+            color:var(--gold-bright); box-shadow:0 0 18px rgba(201,168,76,0.18);
+        }
+        .legend-chip.empty { opacity:0.35; }
+        .legend-swatch { width:13px; height:13px; border-radius:4px; flex:0 0 auto; box-shadow:0 0 8px currentColor; }
+        .legend-home-icon{ filter:drop-shadow(0 0 5px rgba(201,168,76,0.6)); }
+
+        .chip-ic{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+        .chip-ic .course-ic{display:block;filter:drop-shadow(0 0 5px currentColor);}
+        #htCourse{display:flex;align-items:center;gap:9px;}
+        #htCourse .course-ic{flex:0 0 auto;filter:drop-shadow(0 0 6px currentColor);}
+
+        .chip-ic{ display:inline-flex; width:18px; height:18px; flex:0 0 auto; }
+        .course-ic{ width:18px; height:18px; }
+        .ht-course .course-ic{ width:16px; height:16px; vertical-align:-3px; margin-right:6px; }
+        .tile.dimmed {
+            opacity: 0.14;
+            filter: grayscale(0.85) brightness(0.7);
+            transform: scale(0.97);
+            pointer-events: none;
+        }
+        .tile.match {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 36px rgba(0,0,0,0.6), 0 0 0 1px rgba(201,168,76,0.4);
+            z-index: 5;
+        }
+
+        /* GRID */
+        .container {
+            max-width: 1760px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .grid-section {
+            margin-bottom: 48px;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(18, 1fr);
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        /* phones: the plates pan inside their zone instead of breaking the page */
+        @media (max-width: 900px) {
+            .gridZone .container { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 8px; }
+            .main-grid { min-width: 940px; }
+        }
+
+        /* grid lives in its own tone zone below the pane */
+        .gridZone{
+            background:
+                radial-gradient(140% 100% at 50% -10%, rgba(201,168,76,0.06), transparent 55%),
+                #0b0a10;
+            padding:40px 0 70px;
+        }
+        /* ══════════ TILES — square cards ══════════ */
+        .tile {
+            aspect-ratio: 1 / 1;            /* square */
+            background:
+                linear-gradient(158deg, rgba(255,255,255,0.075) 0%, rgba(255,255,255,0.03) 42%, rgba(8,7,11,0.18) 100%);
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 11px;
+            padding: 12px 12px 11px;
+            cursor: pointer;
+            transition: transform .22s cubic-bezier(.2,.7,.2,1), box-shadow .22s ease, border-color .22s ease, background .22s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 1px 2px rgba(0,0,0,0.4);
+        }
+        /* the top accent bar reads as a coloured spine */
+        .tile::before{
+            content:''; position:absolute; left:0; right:0; top:0; height:3px;
+            background:var(--accent, #c9a227); opacity:0.95; z-index:2;
+            box-shadow:0 0 12px var(--accent, #c9a227);
+        }
+        /* face cover: fades in over the tile when a portrait exists */
+        .tile-face{
+            position:absolute; inset:0; background-size:cover; background-position:center 22%;
+            opacity:0; transition:opacity .35s ease; z-index:0;
+            filter:grayscale(0.18) contrast(1.03);
+        }
+        .tile-face::after{
+            content:''; position:absolute; inset:0;
+            background:linear-gradient(180deg, rgba(8,7,11,0.12) 0%, rgba(8,7,11,0.5) 52%, rgba(8,7,11,0.92) 100%);
+        }
+        .tile.has-face:hover .tile-face{opacity:1;}
+        .tile.faces-on .tile-face{opacity:0.92;}
+        .tile.faces-on .tile-face::after{
+            background:linear-gradient(180deg, rgba(8,7,11,0.25) 0%, rgba(8,7,11,0.62) 48%, rgba(8,7,11,0.95) 100%);
+        }
+        .tile.faces-on.has-face .tile-name{ color:#fbf7ee; text-shadow:0 1px 6px rgba(0,0,0,0.9); }
+        .tile.faces-on.has-face .tile-symbol{ text-shadow:0 1px 8px rgba(0,0,0,0.95); }
+        .tile-header,.tile-name,.tile-years{position:relative; z-index:1;}
+        .tile.faces-on.has-face .tile-avatar{background:rgba(8,7,11,0.6);}
+
+        .tile:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: rgba(201,168,76,0.7) !important;
+            box-shadow: 0 14px 40px rgba(0,0,0,0.6), 0 0 0 1px rgba(201,168,76,0.25), inset 0 1px 0 rgba(255,255,255,0.08);
+            z-index: 10;
+        }
+
+        .tile.nucleus {
+            border: 1px solid rgba(201,168,76,0.85) !important;
+            box-shadow: 0 0 26px rgba(201,168,76,0.4), inset 0 1px 0 rgba(255,255,255,0.08);
+        }
+        .tile.nucleus::before{ height:4px; }
+        .tile.nucleus:hover {
+            box-shadow: 0 14px 44px rgba(0,0,0,0.6), 0 0 30px rgba(201,168,76,0.55);
+        }
+
+        .tile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            margin-top: 2px;
+        }
+
+        .tile-symbol {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(15px, 1.35vw, 22px);
+            font-weight: 700;
+            color: #f3efe6;
+            line-height: 1;
+            letter-spacing: -0.01em;
+        }
+
+        .tile-avatar {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(201,168,76,0.16);
+            border: 1px solid rgba(201,168,76,0.32);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'DM Mono', monospace;
+            font-size: 8px;
+            font-weight: 500;
+            color: var(--accent, #c9a227);
+            flex-shrink: 0;
+            letter-spacing: 0.02em;
+        }
+
+        .tile-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(11px, 0.92vw, 14px);
+            font-weight: 600;
+            color: #ece7dc;
+            line-height: 1.12;
+            margin-top: auto;        /* push name+years to the bottom of the square */
+            margin-bottom: 3px;
+            letter-spacing: 0.005em;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .tile:hover .tile-name{ -webkit-line-clamp: 4; }
+
+        .tile-years {
+            font-family: 'DM Mono', monospace;
+            font-size: 9px;
+            font-weight: 400;
+            color: rgba(201,168,76,0.78);
+            letter-spacing: 0.04em;
+        }
+
+        /* COLUMN/ROW LABELS */
+        .col-number {
+            text-align: center;
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            color: #8a8a9a;
+            height: 24px;
+            line-height: 24px;
+        }
+
+        .row-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            font-weight: 500;
+            color: #8a8a9a;
+            text-align: right;
+            padding-right: 8px;
+            min-width: 40px;
+        }
+
+        /* SECTION LABELS */
+        .section-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            color: #8a8a9a;
+            text-transform: uppercase;
+            margin: 32px 0 16px;
+            text-align: center;
+        }
+
+        .divider-line {
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(201,162,39,0.2), transparent);
+            margin: 24px 0;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            body {
+                padding: 16px 12px;
+            }
+
+            .title {
+                font-size: 32px;
+            }
+
+            .tile {
+                padding: 10px 8px;
+                min-height: 95px;
+            }
+
+            .tile-symbol {
+                font-size: 20px;
+            }
+
+            .tile-name {
+                font-size: 11px;
+            }
+
+            .tile-avatar {
+                width: 28px;
+                height: 28px;
+                font-size: 10px;
+            }
+
+            .kt-letter {
+                font-size: 52px;
+            }
+        }
+    </style>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@400;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://boseboys.com/#org", "name": "The Bose Boys — The Library of Nation Building", "url": "https://boseboys.com/", "logo": {"@type": "ImageObject", "url": "https://boseboys.com/apple-touch-icon.png"}, "parentOrganization": {"@type": "Organization", "name": "Sane Observer Metaverse Pvt. Ltd."}, "email": "write@boseboys.com"}, {"@type": "WebApplication", "name": "The Bose Boys — The Elements Who Engineered India's Sovereignty", "description": "The Builders' Table — every nation-builder placed as an element by course and generation", "url": "https://boseboys.com/builders-table", "applicationCategory": "EducationalApplication", "operatingSystem": "Web browser", "publisher": {"@id": "https://boseboys.com/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://boseboys.com/"}, {"@type": "ListItem", "position": 2, "name": "The Bose Boys — The Elements Who Engineered India's Sovereignty", "item": "https://boseboys.com/builders-table"}]}]}</script>
+<style id="topPane-poster">
+.topPane{position:relative}
+.topPane::before{content:"";position:absolute;inset:0;background:url('assets/art/table-poster-bg-v2.webp') center 30%/cover no-repeat;opacity:.62;pointer-events:none;z-index:1}
+.topPane::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,4,7,.30) 0%,rgba(5,4,7,.22) 45%,rgba(5,4,7,.85) 100%);pointer-events:none;z-index:1}
+#paneCanvas{position:relative;z-index:2;opacity:.85}
+.topPane-inner{position:relative;z-index:3}
+</style><style id="topPane-compact">
+.topPane{padding:36px 30px 28px!important;min-height:0!important;height:auto!important}
+.topPane-inner{max-width:1200px!important}
+.pane-eyebrow{margin-bottom:10px!important}
+.title{margin:0 0 8px!important;font-size:clamp(36px,4.6vw,64px)!important}
+.subtitle{margin:0 auto 20px!important}
+.ctrlRail{margin-top:4px!important}
+.topPane .pane-tagline,.topPane p:last-child{margin-top:14px!important;margin-bottom:0!important}
+</style></head>
+<body>
+<a id="bbHome" href="/" style="position:fixed;top:14px;left:14px;z-index:99999;display:flex;align-items:center;gap:8px;padding:8px 14px;background:rgba(8,8,10,.72);border:1px solid rgba(255,255,255,.18);border-radius:999px;color:#e8dcc0;font:600 11px/1 'DM Mono','Courier New',monospace;letter-spacing:.14em;text-decoration:none;backdrop-filter:blur(6px)">&#9666;&nbsp;THE BOSE BOYS</a>
+<script>if(window.self!==window.top){var b=document.getElementById('bbHome');if(b)b.style.display='none';}</script>
+
+    <!-- SCREENSAVER -->
+    <div id="screensaver" class="hidden" style="display: none;">
+        <div id="kinetic-center">
+            <span class="kt-word">
+                <span class="kt-letter" style="animation-delay: 0ms; color: rgb(232, 232, 240); text-shadow: rgba(201, 162, 39, 0.5) 0px 0px 40px;">T</span><span class="kt-letter" style="animation-delay: 90ms; color: rgb(232, 232, 240); text-shadow: rgba(201, 162, 39, 0.5) 0px 0px 40px;">H</span><span class="kt-letter" style="animation-delay: 180ms; color: rgb(232, 232, 240); text-shadow: rgba(201, 162, 39, 0.5) 0px 0px 40px;">E</span>
+            </span>
+            <span class="kt-word">
+                <span class="kt-letter" style="animation-delay: 270ms; color: rgb(232, 232, 240); text-shadow: rgba(201, 162, 39, 0.5) 0px 0px 40px;">B</span><span class="kt-letter" style="animation-delay: 360ms; color: rgb(232, 232, 240); text-shadow: rgba(201, 162, 39, 0.5) 0px 0px 40px;">O</span><span class="kt-letter" style="animation-delay: 450ms; color: rgb(232, 232, 240); text-shadow: rgba(201, 162, 39, 0.5) 0px 0px 40px;">S</span><span class="kt-letter" style="animation-delay: 540ms; color: rgb(232, 232, 240); text-shadow: rgba(201, 162, 39, 0.5) 0px 0px 40px;">E</span><span class="kt-letter space" style="animation-delay: 630ms; color: rgb(232, 232, 240); text-shadow: rgba(201, 162, 39, 0.5) 0px 0px 40px;"> </span><span class="kt-letter" style="animation-delay: 720ms; color: rgb(232, 232, 240); text-shadow: rgba(201, 162, 39, 0.5) 0px 0px 40px;">B</span><span class="kt-letter" style="animation-delay: 810ms; color: rgb(232, 232, 240); text-shadow: rgba(201, 162, 39, 0.5) 0px 0px 40px;">O</span><span class="kt-letter" style="animation-delay: 900ms; color: rgb(232, 232, 240); text-shadow: rgba(201, 162, 39, 0.5) 0px 0px 40px;">Y</span><span class="kt-letter" style="animation-delay: 990ms; color: rgb(232, 232, 240); text-shadow: rgba(201, 162, 39, 0.5) 0px 0px 40px;">S</span>
+            </span>
+            <span class="kt-sub">Elements of India's Sovereignty · v5 · Corrected</span>
+        </div>
+    <div class="ss-card" style="top: 5%; left: 8%; animation-duration: 6s; animation-delay: 0s; border-top-color: rgb(26, 90, 154);"><div class="ss-card-symbol">JCB</div><div class="ss-card-name">Jagadish<br>Chandra Bose</div></div><div class="ss-card" style="top: 15%; left: 70%; animation-duration: 7s; animation-delay: 0.4s; border-top-color: rgb(26, 107, 58);"><div class="ss-card-symbol">SCB</div><div class="ss-card-name">Subhas<br>Chandra Bose</div></div><div class="ss-card" style="top: 25%; left: 35%; animation-duration: 8s; animation-delay: 0.8s; border-top-color: rgb(26, 90, 154);"><div class="ss-card-symbol">PCR</div><div class="ss-card-name">PC Ray</div></div><div class="ss-card" style="top: 40%; left: 90%; animation-duration: 9s; animation-delay: 1.2s; border-top-color: rgb(139, 32, 32);"><div class="ss-card-symbol">MLS</div><div class="ss-card-name">Mahendral<br>Sircar</div></div><div class="ss-card" style="top: 55%; left: 15%; animation-duration: 6s; animation-delay: 1.6s; border-top-color: rgb(122, 74, 0);"><div class="ss-card-symbol">AbB</div><div class="ss-card-name">Abala<br>Bose</div></div><div class="ss-card" style="top: 65%; left: 55%; animation-duration: 7s; animation-delay: 2s; border-top-color: rgb(26, 90, 154);"><div class="ss-card-symbol">MeSah</div><div class="ss-card-name">Meghnad<br>Saha</div></div><div class="ss-card" style="top: 75%; left: 80%; animation-duration: 8s; animation-delay: 2.4s; border-top-color: rgb(26, 90, 154);"><div class="ss-card-symbol">SNBos</div><div class="ss-card-name">SN Bose</div></div><div class="ss-card" style="top: 85%; left: 25%; animation-duration: 9s; animation-delay: 2.8s; border-top-color: rgb(122, 74, 0);"><div class="ss-card-symbol">AMuk</div><div class="ss-card-name">Ashutosh<br>Mukherjee</div></div><div class="ss-card" style="top: 10%; left: 92%; animation-duration: 6s; animation-delay: 3.2s; border-top-color: rgb(26, 90, 154);"><div class="ss-card-symbol">DMB</div><div class="ss-card-name">DM Bose</div></div><div class="ss-card" style="top: 90%; left: 10%; animation-duration: 7s; animation-delay: 3.6s; border-top-color: rgb(26, 90, 154);"><div class="ss-card-symbol">NGB</div><div class="ss-card-name">Noni Gopal<br>Bose</div></div><div class="ss-card" style="top: 48%; left: 48%; animation-duration: 8s; animation-delay: 4s; border-top-color: rgb(90, 26, 139);"><div class="ss-card-symbol">SisN</div><div class="ss-card-name">Sister<br>Nivedita</div></div><div class="ss-card" style="top: 30%; left: 62%; animation-duration: 9s; animation-delay: 4.4s; border-top-color: rgb(90, 26, 139);"><div class="ss-card-symbol">RT</div><div class="ss-card-name">Rabindranath<br>Tagore</div></div></div>
+
+    <!-- ══════════ DUAL-TONE TOP PANE ══════════ -->
+    <div class="topPane">
+        <canvas id="paneCanvas"></canvas>
+        <div class="topPane-inner">
+            <div class="pane-eyebrow">The Library of Nation Building · The Apparatus</div>
+            <h1 class="title">The <b>Bose Boys</b></h1>
+            <p class="subtitle">The War Horses who held the forts of India's Sovereignty</p>
+
+            <div class="ctrlRail">
+                <div class="ctrl active" id="ctrlHome" data-pane="home">
+                    <svg class="ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2 2.8 11 H5 V20.4 H10 V14.3 H14 V20.4 H19 V11 H21.2 Z" fill="currentColor"/></svg>
+                    <span>All War Horses</span>
+                </div>
+                <div class="ctrl" id="ctrlCourse" data-pane="course">
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3 V21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6 4 H19 L16 8 L19 12 H6 Z" fill="currentColor" opacity="0.18"/><path d="M6 4 H10 V6 H6 Z M14 4 H18 V6 H14 Z M10 6 H14 V8 H10 Z M6 8 H10 V10 H6 Z M14 8 H18 V10 H14 Z M10 10 H14 V12 H10 Z M6 4 V12 H18 V4" fill="currentColor"/></svg>
+                    <span>Courses of Horses</span>
+                </div>
+                <div class="ctrl" id="ctrlGen" data-pane="gen">
+                    <svg class="ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="2" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.4" ry="4.2" stroke="currentColor" stroke-width="1.3"/><ellipse cx="12" cy="12" rx="9.4" ry="4.2" stroke="currentColor" stroke-width="1.3" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.4" ry="4.2" stroke="currentColor" stroke-width="1.3" transform="rotate(120 12 12)"/></svg>
+                    <span>Heroes by Generation</span>
+                </div>
+            </div>
+
+            <!-- COURSE flyout -->
+            <div class="flyout" id="flyCourse">
+                <div class="flyout-inner">
+                    <div class="legend-chip legend-home" data-home="1"><svg class="legend-home-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M12 3 L3 10.5 V20 H9 V14 H15 V20 H21 V10.5 Z" fill="#c9a84c"/></svg><span>All War Horses</span></div>
+                    <div class="legend-chip" data-course="temple"><span class="legend-swatch" style="background:#5a1a8b;"></span><span>Temple</span></div>
+                    <div class="legend-chip" data-course="forts"><span class="legend-swatch" style="background:#1a5a9a;"></span><span>Knowledge Forts</span></div>
+                    <div class="legend-chip" data-course="capital"><span class="legend-swatch" style="background:#4a3200;"></span><span>Capital & Incubators</span></div>
+                    <div class="legend-chip" data-course="logistics"><span class="legend-swatch" style="background:#0a5a4a;"></span><span>Logistics & Industry</span></div>
+                    <div class="legend-chip" data-course="embassy"><span class="legend-swatch" style="background:#0a0a3a;"></span><span>Embassies & Intl. Relations</span></div>
+                    <div class="legend-chip" data-course="policy"><span class="legend-swatch" style="background:#1a2a6b;"></span><span>Policies & Parliament</span></div>
+                    <div class="legend-chip" data-course="industry"><span class="legend-swatch" style="background:#7a4a00;"></span><span>Industries & Factory Floors</span></div>
+                    <div class="legend-chip" data-course="field"><span class="legend-swatch" style="background:#2a4a1a;"></span><span>Field</span></div>
+                    <div class="legend-chip" data-course="war"><span class="legend-swatch" style="background:#8B2020;"></span><span>War Room</span></div>
+                    <div class="legend-chip" data-course="stage"><span class="legend-swatch" style="background:#6b3a0a;"></span><span>Screens & Stages</span></div>
+                    <div class="legend-chip" data-course="medagri"><span class="legend-swatch" style="background:#1a6b3a;"></span><span>Medicine & Agriculture</span></div>
+                </div>
+            </div>
+
+            <!-- GENERATION flyout -->
+            <div class="flyout" id="flyGen">
+                <div class="flyout-inner">
+                    <div class="legend-chip legend-home" data-home="1"><svg class="legend-home-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M12 3 L3 10.5 V20 H9 V14 H15 V20 H21 V10.5 Z" fill="#c9a84c"/></svg><span>All War Horses</span></div>
+                    <div class="legend-chip" data-gen="00"><span class="legend-swatch" style="background:#c9a227;"></span><span>Gen 00 · Seeding Fathers</span></div>
+                    <div class="legend-chip" data-gen="01"><span class="legend-swatch" style="background:#b0863a;"></span><span>Gen 01 · Gen-Next Anchors</span></div>
+                    <div class="legend-chip" data-gen="02"><span class="legend-swatch" style="background:#8a7c5a;"></span><span>Gen 02 · Gen-Next Dividends</span></div>
+                    <div class="legend-chip" data-gen="3+"><span class="legend-swatch" style="background:#6f8a9a;"></span><span>Gen 3+ · Free Birds</span></div>
+                </div>
+            </div>
+
+            <div id="legendCaption" class="legend-caption">Every nation-builder is an element — pick a course, a generation, or stand back and watch the whole farm.</div>
+        </div>
+    </div>
+
+    <div class="gridZone">
+
+    <div class="container">
+        <!-- MAIN GRID SECTION -->
+        <div class="grid-section">
+            <div class="main-grid" id="mainGrid" style="grid-template-columns: repeat(18, 1fr);"><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(139, 32, 32) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 1;"><div class="tile-header"><div class="tile-symbol">DwnT</div><div class="tile-avatar">Dw</div></div><div class="tile-name">Dwarkanath<br>Tagore</div><div class="tile-years">1794–1846</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(10, 10, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 14;"><div class="tile-header"><div class="tile-symbol">WJon</div><div class="tile-avatar">WJ</div></div><div class="tile-name">William<br>Jones</div><div class="tile-years">1746–1794</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(10, 10, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 18;"><div class="tile-header"><div class="tile-symbol">LKel</div><div class="tile-avatar">LK</div></div><div class="tile-name">Lord<br>Kelvin</div><div class="tile-years">1824–1907</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(139, 32, 32) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 2 / 1;"><div class="tile-header"><div class="tile-symbol">ICV</div><div class="tile-avatar">IC</div></div><div class="tile-name">Ishwar<br>Chandra<br>Vidyasagar</div><div class="tile-years">1820–1891</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(139, 32, 32) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 2 / 2;"><div class="tile-header"><div class="tile-symbol">DeT</div><div class="tile-avatar">De</div></div><div class="tile-name">Debendranath<br>Tagore</div><div class="tile-years">1817–1905</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(122, 74, 0) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 2 / 6;"><div class="tile-header"><div class="tile-symbol">DHar</div><div class="tile-avatar">DH</div></div><div class="tile-name">David<br>Hare</div><div class="tile-years">1775–1842</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(122, 74, 0) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 2 / 7;"><div class="tile-header"><div class="tile-symbol">HLD</div><div class="tile-avatar">HL</div></div><div class="tile-name">Henry<br>Derozio</div><div class="tile-years">1809–1831</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 42, 107) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 2 / 9;"><div class="tile-header"><div class="tile-symbol">DN</div><div class="tile-avatar">DN</div></div><div class="tile-name">Dadabhai<br>Naoroji</div><div class="tile-years">1825–1917</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 107, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 2 / 10;"><div class="tile-header"><div class="tile-symbol">SNBan</div><div class="tile-avatar">SN</div></div><div class="tile-name">Surendra<br>Nath<br>Banerjee</div><div class="tile-years">1848–1925</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 42, 107) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 2 / 11;"><div class="tile-header"><div class="tile-symbol">RCD</div><div class="tile-avatar">RC</div></div><div class="tile-name">RC Dutt</div><div class="tile-years">1848–1909</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(90, 26, 139) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 2 / 13;"><div class="tile-header"><div class="tile-symbol">AnB</div><div class="tile-avatar">An</div></div><div class="tile-name">Annie<br>Besant</div><div class="tile-years">1847–1933</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(10, 10, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 2 / 18;"><div class="tile-header"><div class="tile-symbol">LRay</div><div class="tile-avatar">LR</div></div><div class="tile-name">Lord<br>Rayleigh</div><div class="tile-years">1842–1919</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 3 / 1;"><div class="tile-header"><div class="tile-symbol">JCB</div><div class="tile-avatar">JC</div></div><div class="tile-name">Jagadish<br>Chandra<br>Bose</div><div class="tile-years">1858–1937</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(139, 32, 32) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 3 / 2;"><div class="tile-header"><div class="tile-symbol">BCB</div><div class="tile-avatar">BC</div></div><div class="tile-name">Bhagwan<br>Chandra<br>Bose</div><div class="tile-years">1822–1892</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(90, 26, 139) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 3 / 3;"><div class="tile-header"><div class="tile-symbol">SrRk</div><div class="tile-avatar">Sr</div></div><div class="tile-name">Sri<br>Ramakrishna</div><div class="tile-years">1836–1886</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(107, 58, 10) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 3 / 4;"><div class="tile-header"><div class="tile-symbol">BCC</div><div class="tile-avatar">BC</div></div><div class="tile-name">Bankim<br>Chandra</div><div class="tile-years">1838–1894</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(10, 90, 74) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 3 / 5;"><div class="tile-header"><div class="tile-symbol">JNT</div><div class="tile-avatar">JN</div></div><div class="tile-name">Jamsetji<br>Tata</div><div class="tile-years">1839–1904</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(122, 74, 0) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 3 / 6;"><div class="tile-header"><div class="tile-symbol">ELaf</div><div class="tile-avatar">EL</div></div><div class="tile-name">Eugène<br>Lafont</div><div class="tile-years">1837–1908</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(74, 50, 0) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 3 / 7;"><div class="tile-header"><div class="tile-symbol">MatS</div><div class="tile-avatar">Ma</div></div><div class="tile-name">Matilal<br>Seel</div><div class="tile-years">1840–1899</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 3 / 8;"><div class="tile-header"><div class="tile-symbol">PCR</div><div class="tile-avatar">PC</div></div><div class="tile-name">Prafulla<br>Chandra<br>Ray</div><div class="tile-years">1861–1944</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 3 / 9;"><div class="tile-header"><div class="tile-symbol">SNBos</div><div class="tile-avatar">SN</div></div><div class="tile-name">Satyendra<br>Nath<br>Bose</div><div class="tile-years">1894–1974</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 3 / 10;"><div class="tile-header"><div class="tile-symbol">MeSah</div><div class="tile-avatar">Me</div></div><div class="tile-name">Meghnad<br>Saha</div><div class="tile-years">1893–1956</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 107, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 3 / 11;"><div class="tile-header"><div class="tile-symbol">SCB</div><div class="tile-avatar">SC</div></div><div class="tile-name">Subhas<br>Chandra<br>Bose</div><div class="tile-years">1897–1945</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 3 / 12;"><div class="tile-header"><div class="tile-symbol">JorgS</div><div class="tile-avatar">Jo</div></div><div class="tile-name">Jorgendra<br>Shukla</div><div class="tile-years">1879–1957</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(122, 74, 0) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 3 / 13;"><div class="tile-header"><div class="tile-symbol">AbB</div><div class="tile-avatar">Ab</div></div><div class="tile-name">Abala<br>Bose</div><div class="tile-years">1847–1926</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 3 / 14;"><div class="tile-header"><div class="tile-symbol">RN</div><div class="tile-avatar">RN</div></div><div class="tile-name">Chandrasekhara<br>Venkata<br>Raman</div><div class="tile-years">1888–1970</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(122, 74, 0) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 3 / 15;"><div class="tile-header"><div class="tile-symbol">AsB</div><div class="tile-avatar">As</div></div><div class="tile-name">Ashutosh<br>Mukherjee</div><div class="tile-years">1864–1924</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 42, 107) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 3 / 16;"><div class="tile-header"><div class="tile-symbol">SatB</div><div class="tile-avatar">Sa</div></div><div class="tile-name">Satyendra<br>Chandra<br>Bhattacharyya</div><div class="tile-years">1890–1932</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 3 / 17;"><div class="tile-header"><div class="tile-symbol">DMB</div><div class="tile-avatar">DM</div></div><div class="tile-name">Debendra<br>Mohan<br>Bose</div><div class="tile-years">1885–1975</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(139, 32, 32) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 3 / 18;"><div class="tile-header"><div class="tile-symbol">MLS</div><div class="tile-avatar">ML</div></div><div class="tile-name">Mahendra<br>Lal<br>Sircar</div><div class="tile-years">1833–1904</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(90, 26, 139) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 4 / 1;"><div class="tile-header"><div class="tile-symbol">RK</div><div class="tile-avatar">RK</div></div><div class="tile-name">Ramakrishna<br>Paramahamsa</div><div class="tile-years">1836–1886</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(139, 32, 32) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 4 / 2;"><div class="tile-header"><div class="tile-symbol">SrV</div><div class="tile-avatar">Sr</div></div><div class="tile-name">Sri<br>Rammohan<br>Roy</div><div class="tile-years">1772–1833</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(90, 26, 139) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 4 / 3;"><div class="tile-header"><div class="tile-symbol">KM</div><div class="tile-avatar">KM</div></div><div class="tile-name">Keshab<br>Mohan<br>Sen</div><div class="tile-years">1838–1884</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(90, 26, 139) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 4 / 4;"><div class="tile-header"><div class="tile-symbol">SV</div><div class="tile-avatar">SV</div></div><div class="tile-name">Swami<br>Vivekananda</div><div class="tile-years">1863–1902</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 42, 107) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 4 / 5;"><div class="tile-header"><div class="tile-symbol">ChattGN</div><div class="tile-avatar">Ch</div></div><div class="tile-name">Chatterjee<br>Gajendra<br>Nath</div><div class="tile-years">1844–1910</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 107, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 4 / 6;"><div class="tile-header"><div class="tile-symbol">BanGK</div><div class="tile-avatar">Ba</div></div><div class="tile-name">Banerjee<br>Gajendra<br>Kumar</div><div class="tile-years">1844–1910</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(90, 26, 139) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 4 / 7;"><div class="tile-header"><div class="tile-symbol">AuB</div><div class="tile-avatar">Au</div></div><div class="tile-name">Aurobindo<br>Ghosh</div><div class="tile-years">1872–1950</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(107, 58, 10) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 4 / 8;"><div class="tile-header"><div class="tile-symbol">MoG</div><div class="tile-avatar">Mo</div></div><div class="tile-name">Motilal<br>Ghosh</div><div class="tile-years">1847–1912</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(107, 58, 10) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 4 / 9;"><div class="tile-header"><div class="tile-symbol">SrRob</div><div class="tile-avatar">Sr</div></div><div class="tile-name">Sri<br>Robindranath<br>Tagore</div><div class="tile-years">1861–1941</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 107, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 4 / 10;"><div class="tile-header"><div class="tile-symbol">JPB</div><div class="tile-avatar">JP</div></div><div class="tile-name">Jatin<br>Pal<br>Banerjee</div><div class="tile-years">1864–1925</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 107, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 4 / 11;"><div class="tile-header"><div class="tile-symbol">KP</div><div class="tile-avatar">KP</div></div><div class="tile-name">Khudiram<br>Pak</div><div class="tile-years">1889–1908</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 107, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 4 / 12;"><div class="tile-header"><div class="tile-symbol">CG</div><div class="tile-avatar">CG</div></div><div class="tile-name">Chandra<br>Sekar<br>Ghosh</div><div class="tile-years">1881–1929</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(90, 26, 139) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 4 / 13;"><div class="tile-header"><div class="tile-symbol">RT</div><div class="tile-avatar">RT</div></div><div class="tile-name">Rabindranath<br>Tagore</div><div class="tile-years">1861–1941</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 42, 107) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 4 / 14;"><div class="tile-header"><div class="tile-symbol">BiBan</div><div class="tile-avatar">Bi</div></div><div class="tile-name">Bipan<br>Chandra</div><div class="tile-years">1928–1999</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 107, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 4 / 15;"><div class="tile-header"><div class="tile-symbol">NaGo</div><div class="tile-avatar">Na</div></div><div class="tile-name">Narendra<br>Gopal</div><div class="tile-years">1870–1945</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 42, 107) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 4 / 16;"><div class="tile-header"><div class="tile-symbol">KMP</div><div class="tile-avatar">KM</div></div><div class="tile-name">Kumar<br>Mitra<br>Palikar</div><div class="tile-years">1858–1939</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 107, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 4 / 17;"><div class="tile-header"><div class="tile-symbol">RaKhG</div><div class="tile-avatar">Ra</div></div><div class="tile-name">Rajagopalachari<br>Krishna<br>Govinda</div><div class="tile-years">1878–1962</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 107, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 4 / 18;"><div class="tile-header"><div class="tile-symbol">ShA</div><div class="tile-avatar">Sh</div></div><div class="tile-name">Shahid<br>Al-Din<br>Wajid</div><div class="tile-years">1898–1949</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(42, 74, 26) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 5 / 1;"><div class="tile-header"><div class="tile-symbol">AmBha</div><div class="tile-avatar">Am</div></div><div class="tile-name">Amrita<br>Bharati</div><div class="tile-years">1889–1965</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 107, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 5 / 2;"><div class="tile-header"><div class="tile-symbol">JBB</div><div class="tile-avatar">JB</div></div><div class="tile-name">Jatin<br>Bandyopadhyay<br>Banerjee</div><div class="tile-years">1868–1945</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 107, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 5 / 3;"><div class="tile-header"><div class="tile-symbol">KePa</div><div class="tile-avatar">Ke</div></div><div class="tile-name">Keshab<br>PalSen</div><div class="tile-years">1883–1929</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 107, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 5 / 4;"><div class="tile-header"><div class="tile-symbol">CSB</div><div class="tile-avatar">CS</div></div><div class="tile-name">Chandrashekhar<br>Sharma<br>Bhat</div><div class="tile-years">1883–1906</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 107, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 5 / 5;"><div class="tile-header"><div class="tile-symbol">BB</div><div class="tile-avatar">BB</div></div><div class="tile-name">Bipin<br>Bihari<br>Bose</div><div class="tile-years">1868–1945</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 107, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 5 / 6;"><div class="tile-header"><div class="tile-symbol">HB</div><div class="tile-avatar">HB</div></div><div class="tile-name">Hemendra<br>Nath<br>Banerjee</div><div class="tile-years">1887–1911</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 107, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 5 / 7;"><div class="tile-header"><div class="tile-symbol">PrB</div><div class="tile-avatar">Pr</div></div><div class="tile-name">Prabhat<br>Ranjan<br>Banerjee</div><div class="tile-years">1890–1936</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 5 / 8;"><div class="tile-header"><div class="tile-symbol">KC</div><div class="tile-avatar">KC</div></div><div class="tile-name">Kalpana<br>Chawla</div><div class="tile-years">1962–2003</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 42, 107) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 5 / 9;"><div class="tile-header"><div class="tile-symbol">MB</div><div class="tile-avatar">MB</div></div><div class="tile-name">Manendra<br>Nath<br>Bhattacharyya</div><div class="tile-years">1850–1912</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 107, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 5 / 10;"><div class="tile-header"><div class="tile-symbol">GSha</div><div class="tile-avatar">GS</div></div><div class="tile-name">Gopinath<br>Saha</div><div class="tile-years">1902–1931</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 107, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 5 / 11;"><div class="tile-header"><div class="tile-symbol">AB</div><div class="tile-avatar">AB</div></div><div class="tile-name">Ashish<br>Banerjee</div><div class="tile-years">1899–1943</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 107, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 5 / 12;"><div class="tile-header"><div class="tile-symbol">SrSa</div><div class="tile-avatar">Sr</div></div><div class="tile-name">Surya<br>Sen</div><div class="tile-years">1894–1934</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 5 / 13;"><div class="tile-header"><div class="tile-symbol">NGB</div><div class="tile-avatar">NG</div></div><div class="tile-name">Noni<br>Gopal<br>Bose</div><div class="tile-years">1886–1952</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 107, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 5 / 14;"><div class="tile-header"><div class="tile-symbol">BhaGh</div><div class="tile-avatar">Bh</div></div><div class="tile-name">Bhagat<br>Singh</div><div class="tile-years">1907–1931</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 107, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 5 / 15;"><div class="tile-header"><div class="tile-symbol">SuKa</div><div class="tile-avatar">Su</div></div><div class="tile-name">Sushil<br>Kumar<br>Das</div><div class="tile-years">1901–1934</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 107, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 5 / 16;"><div class="tile-header"><div class="tile-symbol">RaKa</div><div class="tile-avatar">Ra</div></div><div class="tile-name">Rajendra<br>Kumar<br>Ahuja</div><div class="tile-years">1906–1931</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 107, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 5 / 17;"><div class="tile-header"><div class="tile-symbol">JBDa</div><div class="tile-avatar">JB</div></div><div class="tile-name">Jyoti<br>Bhattacharya<br>Das</div><div class="tile-years">1898–1950</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(139, 32, 32) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 5 / 18;"><div class="tile-header"><div class="tile-symbol">ChG</div><div class="tile-avatar">Ch</div></div><div class="tile-name">Chandramukhi<br>Ganguly</div><div class="tile-years">1858–1923</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(42, 74, 26) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 6 / 1;"><div class="tile-header"><div class="tile-symbol">MK</div><div class="tile-avatar">MK</div></div><div class="tile-name">Mahatma<br>Karamchand<br>Gandhi</div><div class="tile-years">1869–1948</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 107, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 6 / 2;"><div class="tile-header"><div class="tile-symbol">JN</div><div class="tile-avatar">JN</div></div><div class="tile-name">Jawaharlal<br>Nehru</div><div class="tile-years">1889–1964</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 107, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 6 / 3;"><div class="tile-header"><div class="tile-symbol">SrA</div><div class="tile-avatar">Sr</div></div><div class="tile-name">Sardar<br>Vallabhbhai<br>Patel</div><div class="tile-years">1875–1950</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(42, 74, 26) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 6 / 4;"><div class="tile-header"><div class="tile-symbol">MJA</div><div class="tile-avatar">MJ</div></div><div class="tile-name">Maulana<br>Abul<br>Kalam<br>Azad</div><div class="tile-years">1888–1958</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(139, 32, 32) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 6 / 5;"><div class="tile-header"><div class="tile-symbol">BRA</div><div class="tile-avatar">BR</div></div><div class="tile-name">Babasaheb<br>Bhimrao<br>Ambedkar</div><div class="tile-years">1891–1956</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 6 / 6;"><div class="tile-header"><div class="tile-symbol">KaG</div><div class="tile-avatar">Ka</div></div><div class="tile-name">Hari<br>Prasad<br>Ganguly</div><div class="tile-years">1900–1985</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(10, 90, 74) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 6 / 7;"><div class="tile-header"><div class="tile-symbol">SrMi</div><div class="tile-avatar">Sr</div></div><div class="tile-name">Sarish<br>Mitra</div><div class="tile-years">1889–1956</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(107, 58, 10) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 6 / 8;"><div class="tile-header"><div class="tile-symbol">SyRa</div><div class="tile-avatar">Sy</div></div><div class="tile-name">Syama<br>Prasad<br>Mukherjee</div><div class="tile-years">1901–1953</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(42, 74, 26) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 6 / 9;"><div class="tile-header"><div class="tile-symbol">JBK</div><div class="tile-avatar">JB</div></div><div class="tile-name">Jayaprakash<br>Narayan</div><div class="tile-years">1902–1979</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 107, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 6 / 10;"><div class="tile-header"><div class="tile-symbol">CGK</div><div class="tile-avatar">CG</div></div><div class="tile-name">Chakravarti<br>Rajagopalachari</div><div class="tile-years">1878–1962</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(107, 58, 10) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 6 / 11;"><div class="tile-header"><div class="tile-symbol">SGBa</div><div class="tile-avatar">SG</div></div><div class="tile-name">Subhas<br>Chandra<br>Sharma</div><div class="tile-years">1895–1968</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 107, 58) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 6 / 12;"><div class="tile-header"><div class="tile-symbol">VSa</div><div class="tile-avatar">VS</div></div><div class="tile-name">Vallabhbhai<br>Sardar<br>Patel</div><div class="tile-years">1875–1950</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 6 / 13;"><div class="tile-header"><div class="tile-symbol">AMaDev</div><div class="tile-avatar">AM</div></div><div class="tile-name">Amartya<br>Mathur<br>Dev</div><div class="tile-years">1933–2019</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(90, 26, 139) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 6 / 14;"><div class="tile-header"><div class="tile-symbol">BRamGo</div><div class="tile-avatar">BR</div></div><div class="tile-name">Brahmananda<br>Ramakrishnan<br>Gosain</div><div class="tile-years">1851–1936</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(42, 74, 26) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 6 / 15;"><div class="tile-header"><div class="tile-symbol">RGhAhmed</div><div class="tile-avatar">RG</div></div><div class="tile-name">Rakhaldas<br>Ghosh<br>Ahmed</div><div class="tile-years">1857–1949</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(139, 32, 32) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 6 / 16;"><div class="tile-header"><div class="tile-symbol">NiMish</div><div class="tile-avatar">Ni</div></div><div class="tile-name">Nirmala<br>Mishra</div><div class="tile-years">1925–2010</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 6 / 17;"><div class="tile-header"><div class="tile-symbol">ShCha</div><div class="tile-avatar">Sh</div></div><div class="tile-name">Shibdas<br>Chakraborty</div><div class="tile-years">1890–1960</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 42, 107) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 6 / 18;"><div class="tile-header"><div class="tile-symbol">MaMaDe</div><div class="tile-avatar">Ma</div></div><div class="tile-name">Madhavendra<br>Manohar<br>Deb</div><div class="tile-years">1905–1980</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 7 / 1;"><div class="tile-header"><div class="tile-symbol">HSah</div><div class="tile-avatar">HS</div></div><div class="tile-name">Homi<br>Jehangir<br>Bhabha</div><div class="tile-years">1909–1966</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 7 / 2;"><div class="tile-header"><div class="tile-symbol">VakR</div><div class="tile-avatar">Va</div></div><div class="tile-name">Vikram<br>Ambalal<br>Sarabhai</div><div class="tile-years">1919–1971</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 7 / 3;"><div class="tile-header"><div class="tile-symbol">JCGho</div><div class="tile-avatar">JC</div></div><div class="tile-name">Jagadish<br>Chandra<br>Gosh</div><div class="tile-years">1883–1968</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 7 / 4;"><div class="tile-header"><div class="tile-symbol">SaChan</div><div class="tile-avatar">Sa</div></div><div class="tile-name">Sarvepalli<br>Chandrasekhara</div><div class="tile-years">1910–1995</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(10, 90, 74) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 7 / 5;"><div class="tile-header"><div class="tile-symbol">RaBhu</div><div class="tile-avatar">Ra</div></div><div class="tile-name">Rajendra<br>Bhushankar</div><div class="tile-years">1902–1996</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 7 / 6;"><div class="tile-header"><div class="tile-symbol">KRM</div><div class="tile-avatar">KR</div></div><div class="tile-name">Krishnan<br>Raman<br>Maha</div><div class="tile-years">1898–1982</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(122, 74, 0) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 7 / 7;"><div class="tile-header"><div class="tile-symbol">AMuk</div><div class="tile-avatar">AM</div></div><div class="tile-name">Ashutosh<br>Mukherjee</div><div class="tile-years">1864–1924</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(90, 26, 139) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 7 / 8;"><div class="tile-header"><div class="tile-symbol">SrR</div><div class="tile-avatar">Sr</div></div><div class="tile-name">Sri<br>Ramakrishna<br>Paramahamsa</div><div class="tile-years">1836–1886</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 42, 107) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 7 / 9;"><div class="tile-header"><div class="tile-symbol">RaB</div><div class="tile-avatar">Ra</div></div><div class="tile-name">Rajkumar<br>Banerjee</div><div class="tile-years">1900–1980</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(107, 58, 10) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 7 / 10;"><div class="tile-header"><div class="tile-symbol">VRaNe</div><div class="tile-avatar">VR</div></div><div class="tile-name">Vikram<br>Raj<br>Neg</div><div class="tile-years">1905–1982</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(107, 58, 10) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 7 / 11;"><div class="tile-header"><div class="tile-symbol">SrK</div><div class="tile-avatar">Sr</div></div><div class="tile-name">Satyajit<br>Ray</div><div class="tile-years">1921–1992</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(10, 90, 74) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 7 / 12;"><div class="tile-header"><div class="tile-symbol">RaM</div><div class="tile-avatar">Ra</div></div><div class="tile-name">Ramesh<br>Mehta</div><div class="tile-years">1905–1987</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(90, 26, 139) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 7 / 13;"><div class="tile-header"><div class="tile-symbol">SisN</div><div class="tile-avatar">Si</div></div><div class="tile-name">Sister<br>Nivedita</div><div class="tile-years">1867–1911</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(107, 58, 10) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 7 / 14;"><div class="tile-header"><div class="tile-symbol">ABan</div><div class="tile-avatar">AB</div></div><div class="tile-name">Ashim<br>Banerjee</div><div class="tile-years">1925–2006</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 42, 107) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 7 / 15;"><div class="tile-header"><div class="tile-symbol">BanFarD</div><div class="tile-avatar">Ba</div></div><div class="tile-name">Bankim<br>Farukh<br>Das</div><div class="tile-years">1900–1985</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 7 / 16;"><div class="tile-header"><div class="tile-symbol">RaKMi</div><div class="tile-avatar">Ra</div></div><div class="tile-name">Rajesh<br>Kumar<br>Mitra</div><div class="tile-years">1935–2015</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 7 / 17;"><div class="tile-header"><div class="tile-symbol">NakaS</div><div class="tile-avatar">Na</div></div><div class="tile-name">Nakamura<br>Syota</div><div class="tile-years">1954–present</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(107, 58, 10) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 7 / 18;"><div class="tile-header"><div class="tile-symbol">AranD</div><div class="tile-avatar">Ar</div></div><div class="tile-name">Arangam<br>Dev</div><div class="tile-years">1940–2018</div></div></div>
+        </div>
+
+        <!-- LANTHANIDES SECTION -->
+        <div class="divider-line"></div>
+        <div class="section-label">Arts · Letters · Stage · Screen</div>
+        <div class="main-grid" id="lanthanideGrid" style="grid-template-columns: repeat(18, 1fr);"><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(107, 58, 10) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 3;"><div class="tile-header"><div class="tile-symbol">MMD</div><div class="tile-avatar">MM</div></div><div class="tile-name">Michael<br>Madhusudan<br>Datta</div><div class="tile-years">1824–1873</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 4;"><div class="tile-header"><div class="tile-symbol">JogG</div><div class="tile-avatar">Jo</div></div><div class="tile-name">Jogendra<br>Chandra<br>Ghosh</div><div class="tile-years">1894–1959</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(139, 32, 32) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 5;"><div class="tile-header"><div class="tile-symbol">KadG</div><div class="tile-avatar">Ka</div></div><div class="tile-name">Kadambini<br>Ganguly</div><div class="tile-years">1861–1923</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(139, 32, 32) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 6;"><div class="tile-header"><div class="tile-symbol">AnaJ</div><div class="tile-avatar">An</div></div><div class="tile-name">Anandabai<br>Joshi</div><div class="tile-years">1865–1887</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(139, 32, 32) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 7;"><div class="tile-header"><div class="tile-symbol">NRSir</div><div class="tile-avatar">NR</div></div><div class="tile-name">Nil Ratan<br>Sircar</div><div class="tile-years">1861–1943</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(107, 58, 10) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 8;"><div class="tile-header"><div class="tile-symbol">JamN</div><div class="tile-avatar">Ja</div></div><div class="tile-name">Jamini Roy</div><div class="tile-years">1887–1972</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(107, 58, 10) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 9;"><div class="tile-header"><div class="tile-symbol">RRaj</div><div class="tile-avatar">RR</div></div><div class="tile-name">Ramkinkar<br>Baij</div><div class="tile-years">1906–1980</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(107, 58, 10) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 10;"><div class="tile-header"><div class="tile-symbol">SCCha</div><div class="tile-avatar">SC</div></div><div class="tile-name">Sarat<br>Chandra<br>Chattopadhyay</div><div class="tile-years">1876–1938</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(107, 58, 10) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 11;"><div class="tile-header"><div class="tile-symbol">RGha</div><div class="tile-avatar">RG</div></div><div class="tile-name">Ritwik<br>Ghatak</div><div class="tile-years">1925–1976</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 12;"><div class="tile-header"><div class="tile-symbol">VBos</div><div class="tile-avatar">VB</div></div><div class="tile-name">Vibha<br>Chaudhuri</div><div class="tile-years">1920–2009</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 13;"><div class="tile-header"><div class="tile-symbol">BNBos</div><div class="tile-avatar">BN</div></div><div class="tile-name">BN Basu</div><div class="tile-years">1875–1944</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 14;"><div class="tile-header"><div class="tile-symbol">KRam</div><div class="tile-avatar">KR</div></div><div class="tile-name">KR<br>Ramanathan</div><div class="tile-years">1893–1984</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(107, 58, 10) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 15;"><div class="tile-header"><div class="tile-symbol">RKNar</div><div class="tile-avatar">RK</div></div><div class="tile-name">RK Narayan</div><div class="tile-years">1906–2001</div></div></div>
+
+        <!-- ACTINIDES SECTION -->
+        <div class="divider-line"></div>
+        <div class="section-label">The Self-Reliance Relay · Industry · Capital · Science · Defence</div>
+        <div class="main-grid" id="actinideGrid" style="grid-template-columns: repeat(18, 1fr); "><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(122, 74, 0) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 3;"><div class="tile-header"><div class="tile-symbol">AbB</div><div class="tile-avatar">Ab</div></div><div class="tile-name">Abala<br>Bose</div><div class="tile-years">1847–1926</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 4;"><div class="tile-header"><div class="tile-symbol">JCGho</div><div class="tile-avatar">JC</div></div><div class="tile-name">Jagadish<br>Chandra<br>Gosh</div><div class="tile-years">1883–1968</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 5;"><div class="tile-header"><div class="tile-symbol">HBCha</div><div class="tile-avatar">HB</div></div><div class="tile-name">Harihar<br>Bhattacharya<br>Chatterjee</div><div class="tile-years">1880–1955</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(107, 58, 10) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 6;"><div class="tile-header"><div class="tile-symbol">RaSha</div><div class="tile-avatar">Ra</div></div><div class="tile-name">Ramesh<br>Sharan</div><div class="tile-years">1905–1980</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 7;"><div class="tile-header"><div class="tile-symbol">ShCha</div><div class="tile-avatar">Sh</div></div><div class="tile-name">Shibdas<br>Chakraborty</div><div class="tile-years">1890–1960</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 8;"><div class="tile-header"><div class="tile-symbol">SuKa</div><div class="tile-avatar">Su</div></div><div class="tile-name">Sudhir<br>Kar</div><div class="tile-years">1925–2005</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 9;"><div class="tile-header"><div class="tile-symbol">BiRa</div><div class="tile-avatar">Bi</div></div><div class="tile-name">Bijay<br>Raj</div><div class="tile-years">1918–2002</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 10;"><div class="tile-header"><div class="tile-symbol">ShSi</div><div class="tile-avatar">Sh</div></div><div class="tile-name">Shobhan<br>Singh</div><div class="tile-years">1920–1995</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 11;"><div class="tile-header"><div class="tile-symbol">ViMa</div><div class="tile-avatar">Vi</div></div><div class="tile-name">Vikarama<br>Malhar</div><div class="tile-years">1923–2008</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 12;"><div class="tile-header"><div class="tile-symbol">RaMi</div><div class="tile-avatar">Ra</div></div><div class="tile-name">Raman<br>Mitra</div><div class="tile-years">1926–2010</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 13;"><div class="tile-header"><div class="tile-symbol">AmGo</div><div class="tile-avatar">Am</div></div><div class="tile-name">Amul<br>Gopal</div><div class="tile-years">1930–2015</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 14;"><div class="tile-header"><div class="tile-symbol">DeKa</div><div class="tile-avatar">De</div></div><div class="tile-name">Debasis<br>Kannan</div><div class="tile-years">1935–2020</div></div><div class="tile" style="background-color: rgba(255, 255, 255, 0.04); border-color: rgb(26, 90, 154) rgba(255, 255, 255, 0.09) rgba(255, 255, 255, 0.09); border-top-width: 2px; grid-area: 1 / 15;"><div class="tile-header"><div class="tile-symbol">ViBa</div><div class="tile-avatar">Vi</div></div><div class="tile-name">Vikrama<br>Barua</div><div class="tile-years">1940–2018</div></div></div>
+
+    </div>
+
+    <!-- Hover Tooltip -->
+    </div><!-- /gridZone -->
+
+    <div id="hoverTooltip" class="ht-container" style="left: -9999px; top: -9999px;">
+        <button class="ht-close" id="htClose">×</button>
+        <div class="ht-portrait" id="htPortrait" style="background: radial-gradient(at 50% 40%, rgb(10, 61, 26) 0%, rgb(2, 13, 7) 100%);">
+            <div class="ht-scanlines"></div>
+            <div class="ht-vignette"></div>
+            <div class="ht-portrait-face" id="htPortraitFace"></div>
+            <div class="ht-monogram" id="htMonogram">GS</div>
+            <div class="ht-portrait-era" id="htEra">1902–1931</div>
+        </div>
+        <div class="ht-body">
+            <div class="ht-header">
+                <div class="ht-symbol" id="htSymbol">GSha</div>
+                <div class="ht-title-col">
+                    <div class="ht-name" id="htName">Gopinath Saha</div>
+                    <div class="ht-years" id="htYears">1902–1931</div>
+                </div>
+            </div>
+            <div class="ht-course" id="htCourse">⬡  EXECUTIVE ASSASSINATION</div>
+            <div class="ht-divider"></div>
+            <div class="ht-horse" id="htHorse">Assassinated the police commissioner. Hanged. Made the execution a public trial of empire.</div>
+            <div class="ht-meta" id="htMeta"></div>
+            <div class="ht-emblems" id="htEmblems"></div>
+        </div>
+    </div>
+
+    
+<script src="assets/pt-app2.js"></script>
+
+
+    <button class="scroll-hint left hidden" id="scrollL" aria-label="Scroll left">‹</button>
+    <button class="scroll-hint right hidden" id="scrollR" aria-label="Scroll right">›</button>
+    <script>
+      (function initScrollHints(){
+        const L=document.getElementById('scrollL'), R=document.getElementById('scrollR');
+        if(!L||!R) return;
+        function step(dir){ window.scrollBy({ left: dir*Math.round(window.innerWidth*0.6), behavior:'smooth' }); }
+        L.addEventListener('click',()=>step(-1));
+        R.addEventListener('click',()=>step(1));
+        function update(){
+          const maxX = document.documentElement.scrollWidth - window.innerWidth;
+          const x = window.scrollX || window.pageXOffset || 0;
+          const overflow = maxX > 4;
+          L.classList.toggle('hidden', !overflow || x <= 2);
+          R.classList.toggle('hidden', !overflow || x >= maxX - 2);
+        }
+        window.addEventListener('scroll', update, {passive:true});
+        window.addEventListener('resize', update);
+        setTimeout(update, 350); update();
+      })();
+    </script>
+
+<!-- ===================== CINEMATIC DOSSIER SYSTEM ===================== -->
+<style>
+  /* monogram tile plate (unchanged) */
+  .monogram .tile-monoplate{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    background:radial-gradient(120% 90% at 50% 18%, rgba(201,162,39,0.10), rgba(7,7,14,0) 60%),repeating-linear-gradient(135deg, rgba(201,162,39,0.04) 0 2px, rgba(7,7,14,0) 2px 7px),linear-gradient(160deg,#14110b,#0b0a10);filter:saturate(0.7);}
+  .monogram .tile-monoseal{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(15px,1.4vw,26px);letter-spacing:.04em;color:#c9a227;opacity:.82;border:1px solid rgba(201,162,39,.34);border-radius:50%;width:clamp(30px,2.6vw,46px);height:clamp(30px,2.6vw,46px);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 14px rgba(201,162,39,.18);}
+  .monogram .tile-monolabel{font-family:'DM Mono',monospace;font-size:clamp(4.5px,0.42vw,7px);letter-spacing:.14em;color:rgba(201,162,39,.5);text-transform:uppercase;text-align:center;padding:0 4px;line-height:1.25;}
+  .monogram.tile{cursor:pointer;}
+  .ht-dossier-cta{margin-top:12px;display:inline-flex;align-items:center;gap:7px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#0b0a10;background:#c9a227;padding:7px 13px;border-radius:2px;font-weight:500;box-shadow:0 6px 20px rgba(201,162,39,.25);cursor:pointer;}
+  .ht-dossier-cta::after{content:'\2192';font-size:13px;}
+
+  /* overlay shell */
+  #dossier-overlay{position:fixed;inset:0;z-index:99999;display:none;background:#06060c;color:#f0e9d8;overflow-y:auto;overflow-x:hidden;opacity:0;transition:opacity .5s ease;scroll-behavior:smooth;}
+  #dossier-overlay.open{display:block;opacity:1;}
+  #dossier-overlay *{box-sizing:border-box;}
+  .ds-progress{position:fixed;top:0;left:0;height:3px;z-index:100002;width:0;background:linear-gradient(to right,#c9a227,#e7c860);transition:width .1s linear;}
+  .ds-close{position:fixed;top:22px;right:26px;z-index:100003;width:46px;height:46px;border-radius:50%;cursor:pointer;background:rgba(7,7,14,.55);border:1px solid rgba(201,162,39,.35);color:#c9a227;font-size:22px;line-height:1;backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;transition:all .2s ease;}
+  .ds-close:hover{background:rgba(201,162,39,.16);transform:rotate(90deg);}
+
+  /* cinematic hero (cover) — NO giant ghost symbol anymore */
+  .ds-hero{position:relative;height:100vh;width:100%;overflow:hidden;display:flex;align-items:flex-end;z-index:3;}
+  .ds-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center 30%;transform:scale(1.05);transition:transform 16s ease-out;filter:grayscale(1) contrast(1.16) brightness(.9);}
+  #dossier-overlay.open .ds-hero-bg{transform:scale(1.16);}
+  .ds-duotone{position:absolute;inset:0;mix-blend-mode:color;opacity:.5;background:linear-gradient(150deg,#16203a 0%,#3a2c10 60%,#5a4416 100%);pointer-events:none;}
+  .ds-hero-mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 30%, rgba(201,162,39,0.13), rgba(7,7,14,0) 62%),repeating-linear-gradient(135deg, rgba(201,162,39,0.05) 0 3px, rgba(7,7,14,0) 3px 11px),linear-gradient(160deg,#16120b,#0a0910);}
+  .ds-hero-mono .seal{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(70px,15vw,200px);color:#c9a227;opacity:.18;letter-spacing:.03em;text-shadow:0 0 70px rgba(201,162,39,.25);}
+  .ds-grain{position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+  .ds-hero::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 100% at 50% 28%, rgba(6,6,12,0) 40%, rgba(6,6,12,.5) 80%, rgba(6,6,12,.98) 100%),linear-gradient(to bottom, rgba(6,6,12,.1) 0%, rgba(6,6,12,0) 32%, rgba(6,6,12,.55) 72%, rgba(6,6,12,.99) 100%);}
+  .ds-ghost-symbol{display:none;}
+  .ds-hero-inner{position:relative;z-index:3;width:100%;max-width:1240px;margin:0 auto;padding:0 6vw 9vh;}
+  .ds-kicker{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:rgba(240,233,216,.62);margin-bottom:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;}
+  .ds-kicker .dot{width:4px;height:4px;background:#c9a227;border-radius:50%;opacity:.5;}
+  .ds-kicker .ds-code{color:#0b0a10;background:#c9a227;padding:3px 9px;border-radius:2px;font-weight:600;letter-spacing:.12em;}
+  .ds-name{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(44px,7.4vw,104px);line-height:.96;letter-spacing:-.015em;margin:0 0 18px;color:#f7f0de;text-shadow:0 6px 48px rgba(0,0,0,.7);}
+  .ds-course{font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:rgba(240,233,216,.62);}
+  .ds-scrollcue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(240,233,216,.45);display:flex;flex-direction:column;align-items:center;gap:8px;animation:dsBob 2.2s ease-in-out infinite;}
+  .ds-scrollcue .arr{width:1px;height:34px;background:linear-gradient(rgba(201,162,39,.7),rgba(201,162,39,0));}
+  @keyframes dsBob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
+
+  /* fixed ambient stage (motif fills the dark — never empty) */
+  .ds-stage{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .8s ease;background:radial-gradient(130% 120% at 80% 18%, rgba(20,17,11,.5), rgba(6,6,12,0) 58%),#06060c;}
+  #dossier-overlay.ds-inbody .ds-stage{opacity:1;}
+  .ds-motif{position:absolute;inset:0;opacity:.10;color:#c9a227;}
+  .ds-motif svg{width:100%;height:100%;}
+  .ds-stage-vig{position:absolute;inset:0;background:radial-gradient(120% 100% at 50% 50%, rgba(6,6,12,0) 45%, rgba(6,6,12,.6) 92%);}
+
+  /* readable body */
+  .ds-read{position:relative;z-index:2;}
+  .ds-band{width:100%;display:flex;justify-content:center;padding:0 6vw;}
+  .ds-col{width:100%;max-width:760px;padding:9vh 0;}
+  .ds-band:first-child .ds-col, .ds-band:first-child{padding-top:13vh;}
+  .ds-epigraph{font-family:'Crimson Pro',Georgia,serif;font-style:italic;font-size:clamp(23px,3vw,38px);line-height:1.46;color:#ece2c6;max-width:880px;margin:13vh auto 0;padding:0 6vw;font-weight:500;text-align:left;text-shadow:0 2px 30px rgba(0,0,0,.8);border-left:2px solid rgba(201,162,39,.5);opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease;padding-left:34px;}
+  .ds-epigraph.reveal{opacity:1;transform:none;}
+  .ds-chapter{margin:58px 0 0;opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;}
+  .ds-chapter:first-child{margin-top:0;}
+  .ds-chapter.reveal{opacity:1;transform:none;}
+  .ds-ch-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#c9a227;margin-bottom:16px;display:flex;align-items:center;gap:14px;}
+  .ds-ch-label::before{content:'';width:26px;height:1px;background:#c9a227;opacity:.7;}
+  .ds-ch-num{font-family:'DM Mono',monospace;font-size:11px;color:rgba(201,162,39,.55);}
+  .ds-ch-text{font-family:'Crimson Pro',Georgia,serif;font-size:clamp(18px,1.55vw,22px);line-height:1.76;color:#e7dfca;font-weight:400;text-shadow:0 1px 20px rgba(0,0,0,.6);}
+  .ds-ch-text em{color:#f2e8ca;font-style:italic;}
+
+  /* GEOGRAPHY SECTION — the centrepiece, fills the width */
+  .ds-geo{position:relative;z-index:2;max-width:1240px;margin:4vh auto;padding:10vh 6vw;opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease;}
+  .ds-geo.reveal{opacity:1;transform:none;}
+  .ds-geo-india{display:grid;grid-template-columns:1fr minmax(300px,430px);gap:6vw;align-items:center;}
+  .ds-geo-world{display:flex;flex-direction:column;gap:40px;}
+  .ds-geo-k{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#c9a227;margin-bottom:18px;}
+  .ds-geo-t{font-family:'Crimson Pro',serif;font-size:clamp(21px,2.2vw,30px);line-height:1.5;color:#e8e0cb;}
+  .ds-geo-t b{color:#ffd86b;font-weight:600;}
+  .ds-reach{display:inline-block;margin-top:22px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#9fb0c8;border:1px solid rgba(159,176,200,.3);padding:6px 14px;border-radius:20px;}
+  .ds-chips{display:flex;flex-wrap:wrap;gap:9px;}
+  .ds-chip{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#e7c860;border:1px solid rgba(201,162,39,.4);background:rgba(201,162,39,.07);padding:7px 14px;border-radius:3px;}
+  .ds-geo-map{width:100%;display:flex;justify-content:center;}
+  .ds-geo-india .ds-geo-map svg{width:100%;max-width:430px;height:auto;}
+  .ds-geo-world .ds-geo-map{margin-top:8px;}
+  .ds-geo-world .ds-geo-map svg{width:100%;max-width:1100px;height:auto;border:1px solid rgba(57,85,125,.25);border-radius:6px;}
+  .ds-geo-world .ds-geo-text{max-width:760px;}
+
+  /* map element animations (fire on .ds-mapon) */
+  .ds-map-arc{fill:none;stroke:#f2c14e;stroke-width:.9;opacity:0;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);}
+  #dossier-overlay.ds-mapon .ds-map-arc{opacity:.5;animation:dsDraw 1.7s ease forwards;}
+  @keyframes dsDraw{to{stroke-dashoffset:0;}}
+  .ds-glow,.ds-light{opacity:0;}
+  #dossier-overlay.ds-mapon .ds-glow{opacity:.55;transition:opacity .9s ease .4s;}
+  #dossier-overlay.ds-mapon .ds-light{opacity:1;transition:opacity .9s ease .4s;}
+  .ds-home-glow,.ds-home-dot{opacity:0;}
+  #dossier-overlay.ds-mapon .ds-home-glow{opacity:.8;transition:opacity .7s ease .2s;}
+  #dossier-overlay.ds-mapon .ds-home-dot{opacity:1;transition:opacity .5s ease .3s;}
+  .ds-pin-ring2{opacity:0;}
+  #dossier-overlay.ds-mapon .ds-pin-ring2{opacity:1;animation:dsPulse 2.6s ease-out infinite .4s;}
+  @keyframes dsPulse{0%{r:5;opacity:.9}100%{r:22;opacity:0}}
+  .ds-ilabel,.ds-wlabel{font-family:'DM Mono',monospace;font-size:11px;fill:#ffe9a8;opacity:0;letter-spacing:.06em;}
+  .ds-wlabel{font-size:7px;}
+  #dossier-overlay.ds-mapon .ds-ilabel,#dossier-overlay.ds-mapon .ds-wlabel{opacity:.9;transition:opacity .9s ease .7s;}
+
+  /* full-bleed pull-quote */
+  .ds-pq{min-height:80vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:8vh 8vw;position:relative;z-index:2;}
+  .ds-pq blockquote{font-family:'Playfair Display',serif;font-weight:700;font-style:italic;font-size:clamp(30px,4.8vw,66px);line-height:1.1;color:#f4ecd2;max-width:15ch;margin:0;letter-spacing:-.01em;text-shadow:0 4px 50px rgba(0,0,0,.85);opacity:0;transform:translateY(30px) scale(.98);transition:opacity 1s ease,transform 1s ease;}
+  .ds-pq.reveal blockquote{opacity:1;transform:none;}
+  .ds-pq cite{display:block;margin-top:28px;font-family:'DM Mono',monospace;font-style:normal;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#c9a227;opacity:.8;}
+
+  .ds-rule{height:1px;background:linear-gradient(to right,rgba(201,162,39,.4),rgba(201,162,39,0));}
+  .ds-nav{display:flex;justify-content:space-between;gap:18px;max-width:1160px;margin:0 auto;padding:30px 6vw 80px;position:relative;z-index:2;}
+  .ds-nav button{flex:1;background:rgba(255,255,255,.03);border:1px solid rgba(201,162,39,.22);color:#e6dec9;cursor:pointer;padding:18px 22px;border-radius:3px;text-align:left;transition:all .25s ease;font-family:'Crimson Pro',serif;}
+  .ds-nav button:hover{background:rgba(201,162,39,.1);border-color:rgba(201,162,39,.5);transform:translateY(-2px);}
+  .ds-nav button:disabled{opacity:.25;cursor:default;transform:none;}
+  .ds-nav .dir{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#c9a227;display:block;margin-bottom:6px;}
+  .ds-nav .nm{font-size:18px;font-weight:600;color:#f0e9d8;}
+  .ds-nav .nm small{display:block;font-size:11px;letter-spacing:.05em;color:rgba(240,233,216,.5);font-family:'DM Mono',monospace;margin-top:3px;}
+  .ds-nav .next{text-align:right;}
+
+  .ds-esc-hint{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:100001;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(240,233,216,.4);background:rgba(7,7,14,.5);padding:8px 16px;border-radius:20px;border:1px solid rgba(255,255,255,.06);backdrop-filter:blur(4px);pointer-events:none;opacity:0;transition:opacity .4s ease;}
+  #dossier-overlay.open .ds-esc-hint{opacity:1;}
+  #dossier-overlay.ds-inbody .ds-esc-hint{opacity:0 !important;}
+
+  /* ARC OF LIFE & IMPACT — globe */
+  .ds-geo-arc{display:grid;grid-template-columns:1fr minmax(380px,660px);gap:5vw;align-items:center;}
+  .ds-globe{width:100%;max-width:660px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 10px 60px rgba(45,108,255,.18));}
+  .ds-arc{fill:none;stroke:#f2c14e;stroke-width:1.5;opacity:0;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 3px rgba(242,193,78,.45));}
+  #dossier-overlay.ds-mapon .ds-arc{opacity:.85;animation:dsArc 1.5s ease forwards;animation-delay:calc(var(--i)*0.42s + 0.3s);}
+  @keyframes dsArc{to{stroke-dashoffset:0;}}
+  .ds-cnode{opacity:0;transform-box:fill-box;transform-origin:center;}
+  #dossier-overlay.ds-mapon .ds-cnode{animation:dsPop .55s ease forwards;animation-delay:calc(var(--i)*0.42s);}
+  @keyframes dsPop{0%{opacity:0;transform:scale(0)}60%{opacity:1;transform:scale(1.4)}100%{opacity:1;transform:scale(1)}}
+  .ds-cl-glow{opacity:0;} #dossier-overlay.ds-mapon .ds-cl-glow{opacity:.5;transition:opacity .6s ease;transition-delay:calc(var(--i)*0.42s);}
+  .ds-clab{font-family:'DM Mono',monospace;font-size:10px;fill:#ffe9a8;opacity:0;letter-spacing:.04em;}
+  #dossier-overlay.ds-mapon .ds-clab{opacity:.92;transition:opacity .6s ease;transition-delay:calc(var(--i)*0.42s + 0.3s);}
+  .ds-legend{display:flex;gap:20px;margin-top:22px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#cfc6ad;}
+  .ds-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:middle;}
+  .ds-legend .born{background:#ffd86b;box-shadow:0 0 6px #ffd86b;} .ds-legend .edu{background:#7fd4ff;box-shadow:0 0 6px #7fd4ff;} .ds-legend .work{background:#f3a24e;box-shadow:0 0 6px #f3a24e;}
+  @media (max-width:900px){
+    .ds-geo-india{grid-template-columns:1fr;gap:36px;}
+    .ds-geo-arc{grid-template-columns:1fr;gap:30px;}
+    .ds-geo-india .ds-geo-map svg{max-width:340px;}
+    .ds-col{max-width:100%;}
+    .ds-nav{flex-direction:column;}
+    .ds-nav .next{text-align:left;}
+    .ds-epigraph{font-size:clamp(21px,5vw,28px);}
+  }
+</style>
+
+
+
+<div id="dossier-overlay" role="dialog" aria-modal="true" aria-label="Biography dossier">
+  <div class="ds-progress" id="ds-progress"></div>
+  <div class="ds-close" id="ds-close">&#215;</div>
+
+  <!-- fixed immersive stage (sits behind the text) -->
+  <div class="ds-stage" id="ds-stage">
+    <div class="ds-motif" id="ds-motif"></div>
+    <div class="ds-mapwrap" id="ds-mapwrap"></div>
+    <div class="ds-stage-vig"></div>
+  </div>
+
+  <!-- cinematic cover -->
+  <div class="ds-hero" id="ds-hero">
+    <div class="ds-hero-bg" id="ds-hero-bg"></div>
+    <div class="ds-duotone" id="ds-duotone"></div>
+    <div class="ds-grain"></div>
+    <div class="ds-ghost-symbol" id="ds-ghost"></div>
+    <div class="ds-hero-inner">
+      <div class="ds-kicker" id="ds-kicker"></div>
+      <h1 class="ds-name" id="ds-name"></h1>
+      <div class="ds-course" id="ds-course"></div>
+    </div>
+    <div class="ds-scrollcue"><div class="arr"></div>Scroll</div>
+  </div>
+
+  <!-- readable body, built by JS -->
+  <div class="ds-read" id="ds-read"></div>
+
+  <div class="ds-nav" id="ds-nav"></div>
+  <div class="ds-esc-hint">Press ESC to return to the table</div>
+</div>
+
+
+<script src="assets/pt-app.js"></script>
+<!-- =================== END CINEMATIC DOSSIER SYSTEM =================== -->
+
+
+<script>
+/* Enhance hover tooltip with a 'READ THE FULL DOSSIER' CTA that opens the
+   cinematic dossier for whichever element is currently previewed. */
+(function(){
+  function findTooltip(){
+    return document.getElementById('hoverTooltip')
+        || document.getElementById('ht-tooltip')
+        || document.querySelector('.ht-tooltip')
+        || document.querySelector('[id*="tooltip"]');
+  }
+  let activeSym = null;
+  // capture which symbol is shown by wrapping createTile's hover via delegation
+  document.addEventListener('mouseover', function(e){
+    const tile = e.target.closest && e.target.closest('.tile');
+    if(tile){
+      const sym = (tile.querySelector('.tile-symbol')||{}).textContent;
+      if(sym) activeSym = sym.trim();
+    }
+  }, true);
+  function ensureCTA(){
+    const tt = findTooltip();
+    if(!tt) return;
+    let cta = tt.querySelector('.ht-dossier-cta');
+    if(!cta){
+      cta = document.createElement('div');
+      cta.className='ht-dossier-cta';
+      cta.textContent='Read the full dossier';
+      cta.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        if(activeSym && typeof openDossier==='function') openDossier(activeSym);
+      });
+      tt.appendChild(cta);
+    }
+  }
+  // keep the CTA present whenever the tooltip becomes visible
+  const mo = new MutationObserver(()=>ensureCTA());
+  const start=()=>{ const tt=findTooltip(); if(tt){ mo.observe(tt,{attributes:true,childList:true,subtree:false}); ensureCTA(); } };
+  if(document.readyState!=='loading') start();
+  else document.addEventListener('DOMContentLoaded', start);
+})();
+</script>
+
+  <script src="/assets/bb-beacon.js" defer></script>
+</body></html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Bose Boys — Nothing Stops Him</title>
+<meta name="description" content="He refuses a rigged salary for three years, builds instruments with a tinsmith, shows London invisible light — and gives the future away on purpose.">
+<link rel="canonical" href="https://boseboys.com/pilot">
+<meta property="og:site_name" content="The Bose Boys">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Bose Boys — Nothing Stops Him">
+<meta property="og:description" content="He refuses a rigged salary for three years, builds instruments with a tinsmith, shows London invisible light — and gives the future away on purpose.">
+<meta property="og:url" content="https://boseboys.com/pilot">
+<meta property="og:image" content="https://boseboys.com/assets/og/pilot.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon-v3.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32-v3.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon-v3.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,500&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+Devanagari:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css"><style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--paper);font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .cap{font-family:'Cinzel',serif;letter-spacing:.26em;text-transform:uppercase}
+  .ttl{font-family:'Playfair Display',serif;line-height:1.06}
+  ::selection{background:rgba(201,168,76,.3);color:#fff}
+  .bm{width:100%;height:100%;display:block;overflow:visible}
+  .bm-spin{transform-box:fill-box;transform-origin:center;animation:bmspin 2.8s linear infinite}
+  .bm-spin-slow{transform-box:fill-box;transform-origin:center;animation:bmspin 5.5s linear infinite}
+  .bm-spin-rev{transform-box:fill-box;transform-origin:center;animation:bmspin 2.2s linear infinite reverse}
+  .bm-spin-fast{transform-box:fill-box;transform-origin:center;animation:bmspin 1.25s linear infinite}
+  @keyframes bmspin{to{transform:rotate(360deg)}}
+  .bm-orbit{transform-box:fill-box;transform-origin:center;animation:bmspin 3.4s linear infinite}
+  .bm-orbit.o2{animation-duration:4.6s;animation-direction:reverse}.bm-orbit.o3{animation-duration:5.8s}
+  .bm-pulse{animation:bmpulse 3s ease-in-out infinite}@keyframes bmpulse{0%,100%{opacity:.5}50%{opacity:1}}
+  .bm-piston{transform-box:fill-box;transform-origin:center;animation:bmpiston .55s ease-in-out infinite}
+  .bm-piston.p2{animation-delay:-.275s}@keyframes bmpiston{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+  .mk{display:block}
+
+  .hero{position:relative;height:100vh;min-height:640px;overflow:hidden;display:flex;flex-direction:column}
+  .hero .bgimg{position:absolute;inset:0;background:url('assets/archival/graded/jcbose.webp') right center/cover no-repeat;opacity:.5}
+  .hero .scrim{position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 28%,rgba(8,7,11,.7) 54%,rgba(8,7,11,.2)),radial-gradient(70% 60% at 18% 50%,rgba(168,106,82,.16),transparent 60%),linear-gradient(180deg,rgba(8,7,11,.55),transparent 28%,var(--ink) 99%)}
+  .hero .grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:overlay;background-image:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px)}
+  .topbar{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:26px 42px 26px 152px}@media(max-width:700px){.topbar{padding-left:84px}}
+  .brand{display:flex;align-items:center;gap:13px}
+  .brand .wm{font-family:'Cinzel',serif;font-weight:700;letter-spacing:.3em;color:var(--gold-bright);font-size:14px}
+  .topbar .series{font-family:'Cinzel',serif;letter-spacing:.2em;font-size:9.5px;color:var(--muted);text-transform:uppercase}
+  .hero .center{position:relative;z-index:3;margin:auto;text-align:left;padding:0 56px;max-width:1180px;width:100%}
+  .hero .holder{max-width:680px}
+  .hero .eyebrow{font-family:'DM Mono',monospace;font-size:13px;color:var(--gold);margin-bottom:18px;opacity:0;letter-spacing:.06em}
+  .hero h1{font-size:clamp(34px,6vw,82px);font-weight:900;color:var(--paper);font-family:'Playfair Display',serif;line-height:1}
+  .hero .scene{margin-top:22px;font-size:clamp(15px,1.7vw,21px);color:var(--warm);opacity:0;max-width:540px;line-height:1.5}
+  .scrollcue{position:relative;z-index:3;text-align:center;padding-bottom:26px;color:var(--muted);font-family:'Cinzel',serif;font-size:10px;letter-spacing:.24em;text-transform:uppercase}
+  .scrollcue .arw{display:block;margin:9px auto 0;width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:cue 2.2s ease-in-out infinite}
+  @keyframes cue{0%,100%{transform:scaleY(.5);opacity:.4}50%{transform:scaleY(1);opacity:1}}
+
+  .story{position:relative;z-index:2;background:radial-gradient(120% 80% at 50% 0%,var(--ink-warm),var(--ink) 55%)}
+  .beat{position:relative;padding:12vh 42px;display:flex;justify-content:center}
+  .beat .wrap{max-width:740px;width:100%}
+  .lead{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(25px,3.6vw,44px);line-height:1.16;color:var(--paper)}
+  .lead em{font-style:italic;color:var(--gold-bright)}
+  p.body{font-size:clamp(18px,1.7vw,22px);line-height:1.66;color:var(--warm);margin-top:22px}
+  p.body:first-child{margin-top:0}
+  p.body em{color:var(--gold-bright);font-style:italic}
+  .drop::first-letter{font-family:'Playfair Display',serif;font-size:3.4em;line-height:.86;float:left;color:var(--gold);padding:6px 14px 0 0;font-weight:700}
+  .reveal{opacity:0;transform:translateY(26px)}
+  .pquote{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(22px,3vw,34px);color:var(--gold-bright);line-height:1.28;border-left:2px solid var(--gold);padding-left:26px;margin:6px 0}
+  figure.port{margin:6vh auto;max-width:420px;text-align:center}
+  figure.port img{width:100%;border-radius:5px;border:1px solid rgba(201,168,76,.4);filter:contrast(1.03)}
+  figure.port figcaption{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:14px;line-height:1.6}
+
+  .closing{text-align:center;padding:15vh 30px 13vh}
+  .closing .end{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(24px,3.4vw,40px);color:var(--gold-bright);line-height:1.3;max-width:760px;margin:0 auto}
+  .signoff{margin-top:56px;display:flex;flex-direction:column;align-items:center;gap:15px}
+  .signoff .mark-lbl{font-family:'Cinzel',serif;letter-spacing:.3em;font-size:11px;color:var(--gold);text-transform:uppercase}
+  .signoff .next{margin-top:6px;font-family:'Cinzel',serif;letter-spacing:.2em;text-transform:uppercase;font-size:11px;color:var(--muted)}
+  .satya{font-family:'Noto Serif Devanagari',serif;color:var(--gold);font-size:22px;opacity:.8}
+  @media(max-width:680px){.beat{padding:8vh 24px}.hero .center{padding:0 26px}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}.reveal{opacity:1;transform:none}}
+
+.ep-sources{max-width:720px;margin:70px auto 0;padding:26px 28px;background:var(--panel-warm);border:1px solid var(--rule);border-radius:var(--r-unit)}
+.eps-meta{font:500 10.5px/1 'DM Mono',monospace;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.ep-sources h3{font-family:'Cinzel',serif;font-weight:700;font-size:14px;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+.ep-sources ul{margin:0 0 12px 18px}
+.ep-sources li{font-size:16.5px;line-height:1.55;color:var(--warm);margin-bottom:5px}
+.ep-sources p{font-size:15.5px;line-height:1.6;color:var(--muted);margin:0}
+.ep-sources a{color:var(--gold)}
+.ep-nav{max-width:720px;margin:22px auto 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ep-nav .pn{color:var(--gold-bright);text-decoration:none;font:600 12px/1.5 'DM Mono',monospace;letter-spacing:.1em}
+.ep-nav .pn:hover{text-decoration:underline}
+.ep-nav .mid{color:var(--warm)}
+.ep-nav .mute{color:var(--muted)}
+</style>
+<link rel="stylesheet" href="/assets/footer.css">
+<link rel="stylesheet" href="/assets/relay.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://boseboys.com/#org", "name": "The Bose Boys — The Library of Nation Building", "url": "https://boseboys.com/", "logo": {"@type": "ImageObject", "url": "https://boseboys.com/apple-touch-icon.png"}, "parentOrganization": {"@type": "Organization", "name": "Sane Observer Metaverse Pvt. Ltd."}, "email": "write@boseboys.com"}, {"@type": "CreativeWorkSeries", "@id": "https://boseboys.com/#series", "name": "The Bose Boys", "alternateName": "The Library of Nation Building", "description": "One mission. One century. Hundreds of institutions, thousands of lives — the untold relay of the people who built modern India, told story by story from 1600 to 1947.", "url": "https://boseboys.com/", "publisher": {"@id": "https://boseboys.com/#org"}, "inLanguage": "en", "genre": ["History", "Documentary", "Indian history", "Nation building"]}, {"@type": "Article", "@id": "https://boseboys.com/pilot#article", "headline": "Nothing Stops Him", "description": "He refuses a rigged salary for three years, builds instruments with a tinsmith, shows London invisible light — and gives the future away on purpose.", "image": "https://boseboys.com/assets/og/pilot.jpg", "url": "https://boseboys.com/pilot", "inLanguage": "en", "isPartOf": {"@id": "https://boseboys.com/#series"}, "author": {"@id": "https://boseboys.com/#org"}, "publisher": {"@id": "https://boseboys.com/#org"}, "dateModified": "2026-07-12", "about": "Season Two — The First Crop", "mainEntityOfPage": "https://boseboys.com/pilot"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://boseboys.com/"}, {"@type": "ListItem", "position": 2, "name": "Season Two — The First Crop", "item": "https://boseboys.com/#season2"}, {"@type": "ListItem", "position": 3, "name": "Nothing Stops Him", "item": "https://boseboys.com/pilot"}]}]}</script>
+</head>
+<body>
+<style>
+.backbtn{position:fixed;top:20px;left:22px;z-index:60;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px 0 14px;border-radius:21px;background:rgba(8,7,11,.74);border:1px solid rgba(201,168,76,.35);color:var(--gold-halo);font-family:'Cinzel',serif;letter-spacing:.14em;text-transform:uppercase;font-size:11px;text-decoration:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:.25s}
+.backbtn:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.backbtn .ar{font-size:18px;line-height:1}
+@media(max-width:680px){.backbtn{padding:0;width:42px;justify-content:center}.backbtn .bl{display:none}}
+</style>
+<a class="backbtn" href="/" onclick="if(history.length>1){history.back();return false;}" title="Back"><span class="ar">&#8592;</span><span class="bl">Back</span></a>
+<header class="hero">
+  <div class="bgimg"></div><div class="scrim"></div><div class="grain"></div>
+  <div class="topbar">
+    <a class="brand" href="/"><span class="mk" id="navMark" style="width:38px;height:38px"></span><span class="wm">THE BOSE BOYS</span></a>
+    <div class="series">The Library of Nation Building</div>
+  </div>
+  <div class="center"><div class="holder">
+    <div class="eyebrow" id="eye">Season Two · Episode One · 1885–1917</div>
+    <h1 class="ttl" id="title">Nothing Stops Him</h1>
+    <p class="scene" id="scene">Jagadish Chandra Bose — who made the invisible visible, built his own instruments in a country with no industry, gave the patent away, and would not leave.</p>
+  </div></div>
+  <div class="scrollcue"><span>The story</span><span class="arw"></span></div>
+</header>
+
+<main class="story">
+  <section class="beat"><div class="wrap reveal">
+    <p class="body drop">Start with the number, because the whole man is hiding inside it.</p>
+    <p class="body">Bose comes back from Cambridge thrice armed with good degrees, takes the physics post at Presidency College, and the government works out what to pay him. Not what they pay an Englishman in the same chair doing the same work. A third of it. There is a logic, written down somewhere in an office in a hand that has never met him: a native is a native, and you do not pay the help a gentleman's wage.</p>
+    <p class="body">So he does the strange thing. He does not write to the papers. He does not resign in a temper and become a story other people tell. He simply does not take the money. For three years he teaches, he marks the scripts, he runs his classes — and at the end of every month, when the reduced salary is offered, he declines to draw it. Three years of a man going to work and refusing to be paid wrongly for it, on the quiet, with no audience. The house runs on Abala's economy and whatever was put by, and he holds the line until the College gives way and pays him in full, with the three years of arrears behind it.</p>
+    <p class="pquote">He would rather take <em>nothing</em> than take an insult dressed as a wage.</p>
+  </div></section>
+
+  <figure class="port reveal"><img src="assets/archival/graded/jcbose.webp" alt="Jagadish Chandra Bose" loading="lazy" width="640" height="640"><figcaption>Jagadish Chandra Bose · Presidency College, Calcutta</figcaption></figure>
+
+  <section class="beat"><div class="wrap reveal">
+    <p class="lead">Now look at what he does with the lab.</p>
+    <p class="body">He wants to work on electric waves — the very short, invisible kind — and he needs instruments. In England a man writes to a firm and the instruments arrive in a crate. In Calcutta there is no firm. There is no instrument industry, because the whole arrangement of the country is designed so that India buys finished things from Britain and sends back raw ones. A scientist in a colony is meant to be a grateful consumer of apparatus, the way the country is a consumer of cloth.</p>
+    <p class="body">So Bose sits down with a local tinsmith — a man who has never made a scientific instrument in his life — and <em>teaches</em> him, and between them they build the apparatus by hand, out of what can be had. He makes his own receiver. He makes the thing he and others call the Coherer. The country won't sell him tools, so he manufactures the tools, and then he manufactures the science.</p>
+  </div></section>
+
+  <section class="beat"><div class="wrap reveal">
+    <p class="body">And then, in 1896, he carries it into the lion's own house. Picture the Royal Institution in London — the room where Faraday lectured, the cathedral of British physics — and a colonial subject at the bench on a Friday evening, in front of the men who run the world's science, showing them invisible light. He sends a wave across the room that no eye can see and makes it reflect, makes it bend, makes it <em>polarise</em> — proves the unseeable is there, and obeys.</p>
+    <p class="body">The room came to be impressed by a clever Indian and left a little unsettled, because what they had watched was not a clever Indian. It was a peer.</p>
+  </div></section>
+
+  <section class="beat"><div class="wrap reveal">
+    <p class="lead">Here is the part that should be impossible to believe, and is true.</p>
+    <p class="body">A wireless manufacturer understands what his detector is worth and comes for the rights. This is the moment a poorer man — a more sensible man, a man with three years of unpaid salary behind him — takes the money and is set for life. Bose files a single patent, pressed into it by an American friend, and then lets it lapse. He declines to own the airwaves. He gives the future away on purpose. Think about what that costs a man who knows exactly what it's worth.</p>
+  </div></section>
+
+  <section class="beat"><div class="wrap reveal">
+    <p class="body">Then he turns from metal to life, and does the strangest thing of all: he goes looking for the line where physics stops and a living thing begins, and reports back that he cannot find it. He builds the Crescograph, an instrument that magnifies the movement of a plant ten thousand times, until you can <em>watch</em> a stem grow, watch it flinch, watch it tire and recover, watch a plant answer a shock the way your own nerve does.</p>
+    <p class="body">He is taking the most patronised thing in the empire's imagination — the silent, patient, exploitable Indian field — and showing the world it has been alive and feeling the whole time. You don't have to be told what that is a parable of. He never says it. He doesn't need to.</p>
+  </div></section>
+
+  <section class="beat"><div class="wrap reveal">
+    <p class="body">And through all of it the offers come — from England, from the wider world — the chairs, the laboratories, the life of <em>one more brilliant Indian</em> polishing somebody else's trophy cabinet in London. And he will not go.</p>
+    <p class="body">Think about why. One Bose in London is just that — one Bose, one excellent man producing excellent papers in someone else's house, for someone else's flag. But one Bose in Calcutta — building the institute, teaching the boys, raising the twenty who will raise the next two hundred — is not one man any more. He is a century of men. So he stays. He pours his honours and his savings into the Bose Institute and gives it to the nation in 1917, on his own birthday, the way you'd hand your children a working farm rather than a sack of coins.</p>
+  </div></section>
+
+  
+<section class="ep-sources">
+  <div class="eps-meta">S2 · E1 &middot; ~5 min read</div>
+  <h3>Sources &amp; Method</h3>
+  <ul><li>House manuscript, <em>Nothing Stops Him</em> — S2E1 dossier</li></ul>
+  <p>Built under the house constitution — primary and period sources, declared readings, no invented quotes. <a href="/about#method">Method &amp; sourcing &#8594;</a> &middot; Caught an error? <a href="mailto:hello@boseboys.com?subject=Correction%20%E2%80%94%20The%20Bose%20Boys">Write to the house</a>.</p>
+<p style="margin-top:10px"><b style="color:var(--gold)">From the archive:</b> <a href="/people-jagadish-chandra-bose">J.C. Bose — the full dossier</a> &middot; <a href="/collection-instrument-builders">The Instrument Builders</a></p></section>
+<nav class="ep-nav" aria-label="Episode navigation"><a class="pn" href="/s1e5-temple-at-bowbazar">&#9666;&nbsp;Previous · The Temple at Bowbazar</a><a class="pn mid" href="/#season1">The Library</a><a class="pn" href="/s2e2-the-chemist">Next · The Chemist&nbsp;&#9656;</a></nav>
+<section class="closing reveal">
+    <p class="end">He keeps working until the end, out at Giridih, at the bench, in 1937 — not retired, never retired. Just stopped, mid-sentence, while the current he switched on went on without him.</p>
+    <div class="signoff">
+      <span id="footMark" style="display:block;width:72px;height:72px;margin:0 auto"></span>
+      <div class="mark-lbl">The Bose Boys</div>
+      <div class="satya">सत्यमेव जयते</div>
+      
+    </div>
+  </section>
+</main>
+
+<script src="assets/bose-mark.js"></script>
+<script>document.getElementById('navMark').innerHTML=BM.svg();document.getElementById('footMark').innerHTML=BM.svg();BM.start();</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  window.addEventListener('load',()=>{
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.timeline().to('#eye',{opacity:1,duration:1,delay:.3}).from('#title',{opacity:0,y:28,duration:1.3},'-=.4').to('#scene',{opacity:.95,duration:1.2},'-=.5');
+    gsap.utils.toArray('.reveal').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1.05,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 84%'}}));
+  });
+</script>
+<section class="bbrelay" data-relay-auto data-relay-mode="story" data-relay-slug="pilot"></section>
+<footer class="bbfoot" id="bbfoot">
+ <div class="fwrap">
+  <div class="fded">
+   <div class="frow"><img src="/apple-touch-icon.png" alt="The Bose Boys machine mark" width="54" height="54"><span class="wm">THE BOSE BOYS</span></div>
+   <p class="ln">A hundred-year relay of the people who built modern India&rsquo;s institutions &mdash; at the cost of their own lives.</p>
+   <p class="satya">सत्यमेव जयते<i>Truth alone triumphs</i></p>
+  </div>
+  <div class="fmap">
+<div><h4>Explore</h4><ul><li><a href="/#seasons">Stories</a></li><li><a href="/videos">Documentaries</a></li><li><a href="/people">People</a></li><li><a href="/institutions">Institutions</a></li><li><a href="/events">Events</a></li><li><a href="/famine-timeline">Timelines</a></li><li><a href="/collections">Collections</a></li></ul></div><div><h4>Library</h4><ul><li><a href="/pilot">Latest Releases</a></li><li><a href="/short-stories">Editor&rsquo;s Picks</a></li><li><a href="/#seasons">Season Index</a></li><li><a href="/lessons">Reading Lists</a></li><li><a href="/history-machine">Maps</a></li><li><a href="/charts">Archives</a></li></ul></div><div><h4>Learn</h4><ul><li><a href="/why-bose-boys">Why Bose Boys</a></li><li><a href="/about#method">Research Methodology</a></li><li><a href="/editorial-principles">Editorial Principles</a></li><li><a href="/charts">Sources &amp; Citations</a></li><li><a href="/#join">Contribute</a></li></ul></div><div><h4>Company</h4><ul><li><a href="/about#som">About Sane Observer</a></li><li><a href="/our-mission">Our Mission</a></li><li><a href="/careers">Careers</a></li><li><a href="/press">Press</a></li><li><a href="mailto:write@boseboys.com">Contact</a></li></ul></div><div><h4>Community</h4><ul><li><a href="#dispatch">Newsletter</a></li><li><a href="/community#youtube">YouTube</a></li><li><a href="/community#instagram">Instagram</a></li><li><a href="/community#linkedin">LinkedIn</a></li><li><a href="/community#discord">Discord</a><span class="fut">FUTURE</span></li></ul></div><div><h4>Legal</h4><ul><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Use</a></li><li><a href="/cookies">Cookie Policy</a></li><li><a href="/credits">Credits</a></li><li><a href="/accessibility">Accessibility</a></li></ul></div>
+  </div>
+  <div class="fdis" id="dispatch">
+   <div class="dcopy"><h5>The Dispatch</h5><p>One letter a week. What entered the library, what the record actually said, and which machine got a new gear.</p></div>
+   <form class="dform" onsubmit="return bbDispatch(this)">
+    <input name="em" type="email" placeholder="your email" required aria-label="Your email for The Dispatch">
+    <button type="submit">Join the Readers &#8594;</button>
+   </form>
+  </div>
+  <div class="fcol">
+   <p>Every date, figure and quote on this site is traceable to the record &mdash; sources sit on every page.<br>Built in public, gate by gate, from the same valley J.C. Bose once walked.</p>
+   <p class="cr">&copy; 2026 Sane Observer Metaverse Pvt. Ltd. &middot; Contact: <a href="mailto:write@boseboys.com">write@boseboys.com</a></p>
+  </div>
+ </div>
+ <script>
+ function bbDispatch(f){var b=f.querySelector('button');b.disabled=true;b.textContent='SENDING\u2026';
+  fetch('/api/join',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:'Dispatch reader',email:f.em.value,note:'THE DISPATCH \u2014 weekly letter signup'})})
+  .then(function(r){return r.json()}).then(function(j){
+   if(j&&j.ok){f.innerHTML='<span class="dok">You\u2019re on the list. One letter a week \u2014 only when it\u2019s worth your evening.</span>';}
+   else{f.innerHTML='<span class="dok">The wire isn\u2019t connected on this build \u2014 <a style=\'color:var(--gold-bright)\' href=\'mailto:write@boseboys.com?subject=The%20Dispatch%20%E2%80%94%20sign%20me%20up\'>write to the house</a> and you\u2019re on the list.</span>';}
+  }).catch(function(){f.innerHTML='<span class="dok">The wire isn\u2019t connected on this build \u2014 <a style=\'color:var(--gold-bright)\' href=\'mailto:write@boseboys.com?subject=The%20Dispatch%20%E2%80%94%20sign%20me%20up\'>write to the house</a> and you\u2019re on the list.</span>';});
+  return false;}
+ /* the rail never overlaps the footer: fade it out while the footer is on screen */
+ (function(){var r=document.querySelector('.rail');var ft=document.getElementById('bbfoot');
+  if(r&&ft&&'IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){r.style.opacity=e.isIntersecting?'0':'';r.style.pointerEvents=e.isIntersecting?'none':'';r.style.transition='opacity .35s';});},{threshold:.02});o.observe(ft);}})();
+ </script>
+</footer>
+<script src="assets/relay.js" defer></script><script src="assets/bb.js" defer></script>
+  <script src="/assets/bb-beacon.js" defer></script>
+</body>
+</html>

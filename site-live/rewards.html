@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bose Boys — Reading Coins (experimental)</title>
+<meta name="description" content="Coins for reading, championing, joining the argument — this library pays attention back. Read the shelves, take the quiz, watch the balance climb.">
+<link rel="canonical" href="https://boseboys.com/rewards">
+<meta property="og:site_name" content="The Bose Boys">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Bose Boys — Rewards Hub">
+<meta property="og:description" content="Coins for reading, championing, joining the argument — this library pays attention back. Read the shelves, take the quiz, watch the balance climb.">
+<meta property="og:url" content="https://boseboys.com/rewards">
+<meta property="og:image" content="https://boseboys.com/assets/og/rewards.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon-v3.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32-v3.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon-v3.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,400&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Oswald:wght@500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/tokens.css"><link rel="stylesheet" href="/assets/shelf.css">
+<link rel="stylesheet" href="/assets/footer.css">
+<meta name="robots" content="noindex">
+</head>
+<body data-bb="none">
+<div class="top">
+  <a class="b" href="/">&#9666;&nbsp;THE BOSE BOYS</a>
+  <nav><a href="/why-bose-boys">Why Bose Boys</a><a href="/our-mission">Our Mission</a><a href="/editorial-principles">Editorial Principles</a><a class="join" href="/#join">Join Forces</a></nav>
+</div>
+<div class="wrap">
+  <div class="kick">Reading Coins · experimental · device-local</div>
+  <h1>The library pays its readers.</h1>
+  <p class="lede">An experiment, plainly marked: coins for reading, championing, joining the argument. They live on this device, and nowhere else.</p>
+  <div class="unit" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
+    <div><div class="uk">Your balance</div><h2 style="margin:0"><span id="rhPts">0</span> <span style="color:var(--goldb)">&#10022;</span> coins</h2></div>
+    <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);max-width:330px;line-height:1.7">Coins live on this device — an experiment in paying attention back, plainly marked as one.</div>
+  </div>
+  <div class="unit"><div class="uk">How the coins come</div><h2>Earning, plainly</h2>
+  <table><tr><th>You do</th><th>You earn</th></tr>
+  <tr><td>Read any story, episode or shelf page</td><td>+5 a day per title</td></tr>
+  <tr><td>Champion a story</td><td>+2</td></tr>
+  <tr><td>Speak in a discussion</td><td>+2</td></tr>
+  <tr><td>Share a title out into the world</td><td>+1</td></tr>
+  <tr><td>A perfect run on the quiz below</td><td>+16</td></tr></table></div>
+  <div class="unit"><div class="uk">Quiz &amp; Win · the 1876 paper</div><h2>Eight questions from the library</h2>
+  <div id="quiz" style="font-size:18px"></div></div>
+  
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var Q=[["In which year did the IACS open its gates at 210 Bowbazar Street?",["1858","1876","1901"],1],
+  ["For how many years did J.C. Bose refuse his reduced salary?",["One","Three","Seven"],1],
+  ["Who built the wave apparatus with Bose when no instrument firm existed in India?",["A London supplier","A local tinsmith","The Survey of India"],1],
+  ["What did Bose do with his one U.S. patent?",["Sold it","Defended it in court","Let it lapse"],2],
+  ["Which instrument magnified a plant's movement ten thousand times?",["The Coherer","The Crescograph","The Galvanometer"],1],
+  ["Where was the physics behind 'why the sea is blue' worked out?",["Cambridge","Sircar's IACS rooms, Calcutta","Stockholm"],1],
+  ["Which date became the first Independence Day after Purna Swaraj?",["15 August 1947","26 January 1930","23 March 1931"],1],
+  ["By R.C. Dutt's ledger, how many famines struck between 1860 and 1900?",["Four","Ten","Twenty"],1]];
+  var qd=document.getElementById('quiz'),i=0,score=0;
+  function ask(){
+    if(i>=Q.length){
+      var pts=score*2;
+      if(window.BBX)BBX.award('quiz',pts,true);
+      qd.innerHTML='<p><b>'+score+' / 8.</b> '+(score===8?'A perfect run — the full +16 is yours.':'+'+pts+' coins banked. The library is open; come back sharper tomorrow.')+'</p><a class="go" href="#" onclick="location.reload();return false">Run it again &#8594;</a>';
+      var el=document.getElementById('rhPts');if(el&&window.BBX)el.textContent=BBX.points().t;
+      return;
+    }
+    var q=Q[i],h='<p style="margin-bottom:12px"><b>'+(i+1)+' / 8.</b> '+q[0]+'</p>';
+    q[1].forEach(function(o,j){h+='<button data-j="'+j+'" style="display:block;width:100%;text-align:left;margin-bottom:8px;background:rgba(18,16,23,.85);border:1px solid rgba(239,231,214,.18);border-radius:9px;color:#efe7d6;font:500 15px/1.3 \'Cormorant Garamond\',serif;padding:12px 14px;cursor:pointer">'+o+'</button>';});
+    qd.innerHTML=h;
+    qd.querySelectorAll('button').forEach(function(b){b.onclick=function(){if(+b.dataset.j===q[2])score++;i++;ask();};});
+  }
+  ask();
+  var el=document.getElementById('rhPts');if(el&&window.BBX)el.textContent=BBX.points().t;
+});
+</script>
+
+</div>
+<footer class="bbfoot" id="bbfoot">
+ <div class="fwrap">
+  <div class="fded">
+   <div class="frow"><img src="/apple-touch-icon.png" alt="The Bose Boys machine mark" width="54" height="54"><span class="wm">THE BOSE BOYS</span></div>
+   <p class="ln">A hundred-year relay of the people who built modern India&rsquo;s institutions &mdash; at the cost of their own lives.</p>
+   <p class="satya">सत्यमेव जयते<i>Truth alone triumphs</i></p>
+  </div>
+  <div class="fmap">
+<div><h4>Explore</h4><ul><li><a href="/#seasons">Stories</a></li><li><a href="/videos">Documentaries</a></li><li><a href="/people">People</a></li><li><a href="/institutions">Institutions</a></li><li><a href="/events">Events</a></li><li><a href="/famine-timeline">Timelines</a></li><li><a href="/collections">Collections</a></li></ul></div><div><h4>Library</h4><ul><li><a href="/pilot">Latest Releases</a></li><li><a href="/short-stories">Editor&rsquo;s Picks</a></li><li><a href="/#seasons">Season Index</a></li><li><a href="/lessons">Reading Lists</a></li><li><a href="/history-machine">Maps</a></li><li><a href="/charts">Archives</a></li></ul></div><div><h4>Learn</h4><ul><li><a href="/why-bose-boys">Why Bose Boys</a></li><li><a href="/about#method">Research Methodology</a></li><li><a href="/editorial-principles">Editorial Principles</a></li><li><a href="/charts">Sources &amp; Citations</a></li><li><a href="/#join">Contribute</a></li></ul></div><div><h4>Company</h4><ul><li><a href="/about#som">About Sane Observer</a></li><li><a href="/our-mission">Our Mission</a></li><li><a href="/careers">Careers</a></li><li><a href="/press">Press</a></li><li><a href="mailto:write@boseboys.com">Contact</a></li></ul></div><div><h4>Community</h4><ul><li><a href="#dispatch">Newsletter</a></li><li><a href="/community#youtube">YouTube</a></li><li><a href="/community#instagram">Instagram</a></li><li><a href="/community#linkedin">LinkedIn</a></li><li><a href="/community#discord">Discord</a><span class="fut">FUTURE</span></li></ul></div><div><h4>Legal</h4><ul><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Use</a></li><li><a href="/cookies">Cookie Policy</a></li><li><a href="/credits">Credits</a></li><li><a href="/accessibility">Accessibility</a></li></ul></div>
+  </div>
+  <div class="fdis" id="dispatch">
+   <div class="dcopy"><h5>The Dispatch</h5><p>One letter a week. What entered the library, what the record actually said, and which machine got a new gear.</p></div>
+   <form class="dform" onsubmit="return bbDispatch(this)">
+    <input name="em" type="email" placeholder="your email" required aria-label="Your email for The Dispatch">
+    <button type="submit">Join the Readers &#8594;</button>
+   </form>
+  </div>
+  <div class="fcol">
+   <p>Every date, figure and quote on this site is traceable to the record &mdash; sources sit on every page.<br>Built in public, gate by gate, from the same valley J.C. Bose once walked.</p>
+   <p class="cr">&copy; 2026 Sane Observer Metaverse Pvt. Ltd. &middot; Contact: <a href="mailto:write@boseboys.com">write@boseboys.com</a></p>
+  </div>
+ </div>
+ <script>
+ function bbDispatch(f){var b=f.querySelector('button');b.disabled=true;b.textContent='SENDING\u2026';
+  fetch('/api/join',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:'Dispatch reader',email:f.em.value,note:'THE DISPATCH \u2014 weekly letter signup'})})
+  .then(function(r){return r.json()}).then(function(j){
+   if(j&&j.ok){f.innerHTML='<span class="dok">You\u2019re on the list. One letter a week \u2014 only when it\u2019s worth your evening.</span>';}
+   else{f.innerHTML='<span class="dok">The wire isn\u2019t connected on this build \u2014 <a style=\'color:var(--gold-bright)\' href=\'mailto:write@boseboys.com?subject=The%20Dispatch%20%E2%80%94%20sign%20me%20up\'>write to the house</a> and you\u2019re on the list.</span>';}
+  }).catch(function(){f.innerHTML='<span class="dok">The wire isn\u2019t connected on this build \u2014 <a style=\'color:var(--gold-bright)\' href=\'mailto:write@boseboys.com?subject=The%20Dispatch%20%E2%80%94%20sign%20me%20up\'>write to the house</a> and you\u2019re on the list.</span>';});
+  return false;}
+ /* the rail never overlaps the footer: fade it out while the footer is on screen */
+ (function(){var r=document.querySelector('.rail');var ft=document.getElementById('bbfoot');
+  if(r&&ft&&'IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){r.style.opacity=e.isIntersecting?'0':'';r.style.pointerEvents=e.isIntersecting?'none':'';r.style.transition='opacity .35s';});},{threshold:.02});o.observe(ft);}})();
+ </script>
+</footer>
+<script src="assets/bb.js" defer></script>
+  <script src="/assets/bb-beacon.js" defer></script>
+</body>
+</html>

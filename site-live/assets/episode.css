@@ -1,0 +1,94 @@
+/* THE BOSE BOYS — episode pages (s1e2…s4e6). Recovered + consolidated from the v0 inline styles.
+   Palette from tokens.css; per-page <style>:root{--era:var(--sN)}</style> sets the season spine. */
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.cap{font-family:'Cinzel',serif;letter-spacing:.26em;text-transform:uppercase}
+.ttl{font-family:'Playfair Display',serif;line-height:1.06}
+::selection{background:rgba(201,168,76,.3);color:#fff}
+.bm{width:100%;height:100%;display:block;overflow:visible}
+.bm-spin{transform-box:fill-box;transform-origin:center;animation:bmspin 2.8s linear infinite}
+.bm-spin-slow{transform-box:fill-box;transform-origin:center;animation:bmspin 5.5s linear infinite}
+.bm-spin-rev{transform-box:fill-box;transform-origin:center;animation:bmspin 2.2s linear infinite reverse}
+.bm-spin-fast{transform-box:fill-box;transform-origin:center;animation:bmspin 1.25s linear infinite}
+@keyframes bmspin{to{transform:rotate(360deg)}}
+.bm-orbit{transform-box:fill-box;transform-origin:center;animation:bmspin 3.4s linear infinite}
+.bm-orbit.o2{animation-duration:4.6s;animation-direction:reverse}
+.bm-orbit.o3{animation-duration:5.8s}
+.bm-pulse{animation:bmpulse 3s ease-in-out infinite}
+@keyframes bmpulse{0%,100%{opacity:.5}50%{opacity:1}}
+.bm-piston{transform-box:fill-box;transform-origin:center;animation:bmpiston .55s ease-in-out infinite}
+.bm-piston.p2{animation-delay:-.275s}
+@keyframes bmpiston{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+.mk{display:block}
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden;display:flex;flex-direction:column}
+.hero .bgimg{position:absolute;inset:0;background-position:right center;background-size:cover;background-repeat:no-repeat;opacity:.5}
+.hero .scrim{position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 28%,rgba(8,7,11,.7) 54%,rgba(8,7,11,.2)),radial-gradient(70% 60% at 18% 50%,color-mix(in srgb,var(--era) 16%,transparent),transparent 60%),linear-gradient(180deg,rgba(8,7,11,.55),transparent 28%,var(--ink) 99%)}
+.hero.lamp{background:radial-gradient(58% 46% at 50% 40%,color-mix(in srgb,var(--era) 30%,transparent),transparent 34%),radial-gradient(120% 120% at 50% 38%,#15110a,#08070b 62%)}
+.hero.lamp .bgimg{display:none}
+.hero.lamp .scrim{background:radial-gradient(120% 90% at 50% 42%,transparent 52%,rgba(8,7,11,.85))}
+.hero .grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:overlay;background-image:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px)}
+.topbar{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:26px 42px}
+.brand{display:flex;align-items:center;gap:13px}
+.brand .wm{font-family:'Cinzel',serif;font-weight:700;letter-spacing:.3em;color:var(--gold-bright);font-size:14px}
+.series{font-family:'Cinzel',serif;letter-spacing:.2em;font-size:9.5px;color:var(--muted);text-transform:uppercase}
+.hero .center{position:relative;z-index:3;margin:auto;text-align:left;padding:0 56px;max-width:1180px;width:100%}
+.hero .holder{max-width:700px}
+.hero .eyebrow{font-family:'DM Mono',monospace;font-size:13px;color:var(--gold);margin-bottom:18px;opacity:0;letter-spacing:.06em}
+.hero h1{font-size:clamp(34px,6vw,80px);font-weight:900;color:var(--paper);font-family:'Playfair Display',serif;line-height:1.0}
+.hero .scene{margin-top:22px;font-size:clamp(15px,1.7vw,21px);color:var(--warm);opacity:0;max-width:560px;line-height:1.5}
+.scrollcue{position:relative;z-index:3;text-align:center;padding-bottom:26px;color:var(--muted);font-family:'Cinzel',serif;font-size:10px;letter-spacing:.24em;text-transform:uppercase}
+.scrollcue .arw{display:block;margin:9px auto 0;width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.5);opacity:.4}50%{transform:scaleY(1);opacity:1}}
+.story{position:relative;z-index:2;background:radial-gradient(120% 80% at 50% 0%,#100d09,var(--ink) 55%)}
+.beat{position:relative;padding:12vh 42px;display:flex;justify-content:center}
+.beat .wrap{max-width:740px;width:100%}
+.lead{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(25px,3.6vw,44px);line-height:1.16;color:var(--paper)}
+.lead em{font-style:italic;color:var(--gold-bright)}
+p.body{font-size:clamp(18px,1.7vw,22px);line-height:1.66;color:var(--warm);margin-top:22px}
+p.body:first-child{margin-top:0}
+p.body em{color:var(--gold-bright);font-style:italic}
+.drop::first-letter{font-family:'Playfair Display',serif;font-size:3.4em;line-height:.86;float:left;color:var(--gold);padding:6px 14px 0 0;font-weight:700}
+.reveal{opacity:0;transform:translateY(26px)}
+.pquote{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(22px,3vw,34px);color:var(--gold-bright);line-height:1.28;border-left:2px solid var(--gold);padding-left:26px;margin:6px 0}
+figure.port{margin:6vh auto;max-width:420px;text-align:center}
+figure.port img{width:100%;border-radius:5px;border:1px solid rgba(201,168,76,.4);filter:contrast(1.03)}
+figure.port figcaption{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:14px;line-height:1.6}
+.closing{text-align:center;padding:15vh 30px 13vh}
+.closing .end{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(24px,3.4vw,40px);color:var(--gold-bright);line-height:1.3;max-width:760px;margin:0 auto}
+.signoff{margin-top:56px;display:flex;flex-direction:column;align-items:center;gap:15px}
+.signoff .mark-lbl{font-family:'Cinzel',serif;letter-spacing:.3em;font-size:11px;color:var(--gold);text-transform:uppercase}
+.signoff .next{margin-top:6px;font-family:'Cinzel',serif;letter-spacing:.2em;text-transform:uppercase;font-size:11px;color:var(--muted)}
+.satya{font-family:'Noto Serif Devanagari',serif;color:var(--gold);font-size:22px;opacity:.8}
+.backbtn{position:fixed;top:20px;left:22px;z-index:60;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px 0 14px;border-radius:21px;background:rgba(8,7,11,.74);border:1px solid rgba(201,168,76,.35);color:var(--gold-bright);font-family:'Cinzel',serif;letter-spacing:.14em;text-transform:uppercase;font-size:11px;text-decoration:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:.25s}
+.backbtn:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.backbtn .ar{font-size:18px;line-height:1}
+@media(max-width:680px){.backbtn{padding:0;width:42px;justify-content:center}.backbtn .bl{display:none}.beat{padding:8vh 24px}.hero .center{padding:0 26px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.reveal{opacity:1;transform:none}}
+
+/* Turn 6 — episode chrome */
+.ep-sources{max-width:720px;margin:70px auto 0;padding:26px 28px;background:var(--panel-warm);border:1px solid var(--rule);border-radius:var(--r-unit)}
+.eps-meta{font:500 10.5px/1 'DM Mono',monospace;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.ep-sources h3{font-family:'Cinzel',serif;font-weight:700;font-size:14px;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+.ep-sources ul{margin:0 0 12px 18px}
+.ep-sources li{font-size:16.5px;line-height:1.55;color:var(--warm);margin-bottom:5px}
+.ep-sources p{font-size:15.5px;line-height:1.6;color:var(--muted);margin:0}
+.ep-sources a{color:var(--gold)}
+.ep-nav{max-width:720px;margin:22px auto 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ep-nav .pn{color:var(--gold-bright);text-decoration:none;font:600 12px/1.5 'DM Mono',monospace;letter-spacing:.1em}
+.ep-nav .pn:hover{text-decoration:underline}
+.ep-nav .mid{color:var(--warm)}
+.ep-nav .mute{color:var(--muted)}
+
+/* back pill (fixed, top-left) + clear the topbar brand away from it */
+.backbtn{position:fixed;top:20px;left:22px;z-index:60;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px 0 14px;border-radius:21px;background:rgba(8,7,11,.74);border:1px solid rgba(201,168,76,.35);color:var(--gold-halo);font-family:'Cinzel',serif;letter-spacing:.14em;text-transform:uppercase;font-size:11px;text-decoration:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:.25s}
+.backbtn:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.backbtn .ar{font-size:18px;line-height:1}
+.topbar{padding-left:152px!important}
+@media(max-width:700px){
+  .backbtn{padding:0;width:42px;justify-content:center}
+  .backbtn .bl{display:none}
+  .topbar{padding-left:84px!important}
+}

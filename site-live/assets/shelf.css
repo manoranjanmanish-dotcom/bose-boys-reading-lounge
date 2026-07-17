@@ -1,0 +1,39 @@
+/* THE BOSE BOYS — shelf pages (tldr, videos, charts, short-stories, trends-life, turning-points, lessons, rewards)
+   Recovered + consolidated from the v0 page styles. Palette lives in tokens.css. */
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:'Cormorant Garamond',Georgia,serif;-webkit-font-smoothing:antialiased;padding-bottom:110px}
+.top{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 22px;background:linear-gradient(180deg,rgba(8,7,11,.96),rgba(8,7,11,.75) 70%,rgba(8,7,11,0));backdrop-filter:blur(3px)}
+.top .b{color:var(--paper);text-decoration:none;font:600 12px/1 'DM Mono',monospace;letter-spacing:.16em}
+.top .b:hover{color:var(--goldb)}
+.top nav{display:flex;gap:4px;align-items:center}
+.top nav a{color:var(--paper);text-decoration:none;font-family:'Cinzel',serif;font-weight:700;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;padding:8px 11px}
+.top nav a:hover{color:var(--goldb)}
+.top nav a.join{border:1px solid rgba(201,168,76,.55);border-radius:999px;padding:8px 15px;color:var(--goldb)}
+.wrap{max-width:900px;margin:0 auto;padding:110px 24px 40px}
+.kick{font:500 11px/1 'DM Mono',monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:13px}
+h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(32px,5.5vw,50px);line-height:1.05;margin-bottom:12px}
+.lede{font-size:20px;font-style:italic;color:var(--warm);max-width:640px;margin-bottom:44px}
+.unit{background:rgba(18,16,23,.55);border:1px solid rgba(239,231,214,.1);border-radius:14px;padding:26px 28px;margin-bottom:22px;transition:border-color .25s,transform .25s}
+.unit:hover{border-color:rgba(201,168,76,.4);transform:translateY(-3px)}
+.unit .uk{font:500 10.5px/1 'DM Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.unit h2{font-family:'Playfair Display',serif;font-weight:700;font-size:25px;line-height:1.15;margin-bottom:12px}
+.unit p{font-size:18px;line-height:1.6;margin-bottom:12px}
+.unit p:last-of-type{margin-bottom:0}
+.unit .go{display:inline-block;margin-top:14px;color:var(--goldb);text-decoration:none;font:600 12px/1 'DM Mono',monospace;letter-spacing:.14em}
+.unit .go:hover{border-bottom:1px solid var(--goldb)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+table{width:100%;border-collapse:collapse;margin:14px 0 6px;font-family:'DM Mono',monospace;font-size:13px}
+th{text-align:left;color:var(--gold);font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px;padding:9px 10px;border-bottom:1px solid rgba(201,168,76,.35)}
+td{padding:9px 10px;border-bottom:1px solid rgba(239,231,214,.08);color:var(--warm)}
+tr.hot td{color:var(--red);font-weight:500}
+tr.cool td{color:#9ec49a}
+video{width:100%;border-radius:10px;display:block;background:#000}
+.date{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.14em;color:var(--red);text-transform:uppercase}
+footer{margin-top:60px;padding:26px 24px;border-top:1px solid rgba(239,231,214,.1);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;max-width:900px;margin-left:auto;margin-right:auto}
+footer a{color:var(--goldb);text-decoration:none;font:500 12px/1 'DM Mono',monospace;letter-spacing:.12em}
+footer .cr{color:var(--muted);font:400 11.5px/1.6 'DM Mono',monospace}
+@media(max-width:760px){.top nav a:not(.join){display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+.unit{scroll-margin-top:96px}

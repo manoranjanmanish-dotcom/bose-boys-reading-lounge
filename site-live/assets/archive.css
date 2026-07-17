@@ -1,0 +1,43 @@
+/* THE BOSE BOYS — archive pages (people, institutions, events, collections).
+   Extends shelf.css; palette from tokens.css. One implementation, eight pages. */
+
+.arch-head{display:grid;grid-template-columns:1fr 220px;gap:34px;align-items:start;margin-bottom:34px}
+.arch-head.noport{grid-template-columns:1fr}
+.port{width:220px;height:280px;object-fit:cover;border-radius:var(--r-card,5px);border:1px solid rgba(201,168,76,.3);filter:saturate(.92) contrast(1.03)}
+.port-cap{font:500 10px/1.5 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:9px}
+
+.dossier{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:rgba(239,231,214,.08);border:1px solid rgba(239,231,214,.1);border-radius:var(--r-unit,14px);overflow:hidden;margin-bottom:44px}
+.dossier .d{background:var(--ink2);padding:16px 18px}
+.dossier .dk{font:500 9.5px/1 'DM Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.dossier .dv{font-family:'Playfair Display',serif;font-size:16.5px;line-height:1.3;color:var(--paper)}
+
+.pull{border-left:2px solid var(--gold);padding:6px 0 6px 22px;margin:8px 0 4px;font-family:'Playfair Display',serif;font-style:italic;font-size:21px;line-height:1.45;color:var(--goldb)}
+
+.tl{list-style:none;margin:6px 0 2px}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:16px;padding:11px 0;border-bottom:1px solid rgba(239,231,214,.08);font-size:17px;line-height:1.5}
+.tl li:last-child{border-bottom:0}
+.tl .yr{font:500 12.5px/1.8 'DM Mono',monospace;letter-spacing:.08em;color:var(--gold);white-space:nowrap}
+.tl a{color:var(--goldb);text-decoration:none}
+.tl a:hover{border-bottom:1px solid var(--goldb)}
+
+.relgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:6px}
+.relcard{display:block;background:rgba(18,16,23,.55);border:1px solid rgba(239,231,214,.1);border-radius:10px;padding:16px 18px;text-decoration:none;transition:border-color .25s,transform .25s}
+.relcard:hover{border-color:rgba(201,168,76,.4);transform:translateY(-3px)}
+.relcard .rk{font:500 9.5px/1 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;display:block}
+.relcard .rt{font-family:'Playfair Display',serif;font-size:17px;line-height:1.25;color:var(--paper);display:block}
+.relcard .rw{font-size:14.5px;line-height:1.45;color:var(--muted);margin-top:6px;display:block}
+
+.refs li{font-size:16.5px;line-height:1.6;color:var(--warm);margin:0 0 6px 18px}
+.refs em{color:var(--paper)}
+
+.nextband{display:flex;align-items:center;justify-content:space-between;gap:18px;background:var(--panel-warm,#15110a);border:1px solid rgba(201,168,76,.25);border-radius:var(--r-unit,14px);padding:22px 26px;margin-top:34px}
+.nextband .nk{font:500 10px/1 'DM Mono',monospace;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.nextband .nt{font-family:'Playfair Display',serif;font-size:21px;color:var(--paper);margin-top:7px}
+.nextband a{color:var(--goldb);text-decoration:none;font:600 12px/1 'DM Mono',monospace;letter-spacing:.14em;white-space:nowrap}
+.nextband a:hover{border-bottom:1px solid var(--goldb)}
+
+@media(max-width:700px){
+  .arch-head{grid-template-columns:1fr}
+  .port{width:172px;height:218px}
+  .tl li{grid-template-columns:86px 1fr}
+}

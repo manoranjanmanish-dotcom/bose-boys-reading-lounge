@@ -1,0 +1,34 @@
+/* THE RELAY — the signature component.
+   One chain, everywhere: TEACHER → STUDENT → INSTITUTION → DISCOVERY → INDUSTRY → MODERN INDIA */
+.bbrelay{position:relative;max-width:1320px;margin:0 auto;padding:84px 56px}
+.bbrelay.band{max-width:none;background:linear-gradient(180deg,var(--ink2,#0b0a0f),var(--ink,#08070b));border-top:1px solid rgba(201,168,76,.12);border-bottom:1px solid rgba(201,168,76,.12);padding:96px 56px}
+.bbrelay .rwrap{max-width:1320px;margin:0 auto}
+.bbrelay .rkick{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold,#c9a84c);margin-bottom:14px}
+.bbrelay .rkick b{color:var(--gold-bright,#e9c765);font-weight:500}
+.bbrelay .rsub{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(17px,1.8vw,21px);color:var(--warm,#cfc7b6);max-width:640px;line-height:1.55;margin-bottom:44px}
+.bbrelay svg.chain{width:100%;height:auto;display:block;overflow:visible}
+.bbrelay .rlbl{font-family:'Cinzel',serif;letter-spacing:.14em;text-transform:uppercase;fill:var(--warm,#cfc7b6);font-size:11.5px}
+.bbrelay .rlbl.lit{fill:var(--gold-bright,#e9c765)}
+.bbrelay .rfill{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;fill:var(--paper,#efe7d6);font-size:14.5px}
+.bbrelay .rnode{fill:#121017;stroke:rgba(201,168,76,.45);stroke-width:1.2}
+.bbrelay .rnode.lit{stroke:var(--gold-bright,#e9c765)}
+.bbrelay .rcore{fill:var(--gold,#c9a84c);opacity:0;transform-box:fill-box;transform-origin:center}
+.bbrelay .rcore.lit{fill:var(--gold-bright,#e9c765)}
+.bbrelay .rpath{fill:none;stroke:url(#bbrelay-brass);stroke-width:1.6;stroke-linecap:round}
+.bbrelay .rspark{fill:var(--gold-bright,#e9c765);opacity:0}
+.bbrelay.drawn .rspark{opacity:1;animation:bbr-spark 3.2s linear infinite}
+@keyframes bbr-spark{0%{opacity:0}6%{opacity:1}94%{opacity:1}100%{opacity:0}}
+/* story chips under the band chain */
+.bbrelay .rstories{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px;min-height:42px}
+.bbrelay .rchip{font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--warm,#cfc7b6);border:1px solid rgba(201,168,76,.25);border-radius:3px;padding:10px 16px;text-decoration:none;transition:.25s;opacity:.45}
+.bbrelay .rchip.lit{opacity:1;border-color:var(--gold,#c9a84c);color:var(--gold-bright,#e9c765)}
+.bbrelay .rchip:hover{border-color:var(--gold-bright,#e9c765);color:var(--gold-bright,#e9c765);opacity:1}
+.bbrelay .rhint{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted,rgba(239,231,214,.5));letter-spacing:.06em;margin-top:18px}
+/* story-page closing beat */
+.bbrelay.story{padding:72px 40px 60px;border-top:1px solid rgba(201,168,76,.14);margin-top:64px}
+.bbrelay.story .rkick{margin-bottom:10px}
+.bbrelay.story .rsub{margin-bottom:34px;font-size:17.5px}
+/* compressed glyph (six dots and a current) for card corners */
+.bbrelay-glyph{position:absolute;left:11px;top:12px;width:34px;height:10px;opacity:.85;pointer-events:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8))}
+@media(max-width:760px){.bbrelay,.bbrelay.band{padding-left:24px;padding-right:24px}.bbrelay .rlbl{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.bbrelay .rpath{stroke-dashoffset:0!important}.bbrelay .rcore{opacity:1!important}.bbrelay .rspark{display:none}}
