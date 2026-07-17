@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import ReadingBeacon from '../../components/ReadingBeacon.astro';
+
+const EVENTS_ENDPOINT =
+  import.meta.env.PUBLIC_EVENTS_ENDPOINT ??
+  'https://bose-boys-events.manoranjan-manish.workers.dev/api/events';
+---
+<Base
+  title="The Signal — Bose Boys"
+  description="1895, Calcutta: J.C. Bose sends an invisible wave through walls, two years before Marconi's public demonstration."
+>
+  <ReadingBeacon unitId="ep-preview-01-the-signal" topic="forts" endpoint={EVENTS_ENDPOINT} />
+  <main>
+    <article class="wrap episode">
+      <span class="tag">Episode preview · 01 · Knowledge Forts</span>
+      <h1>The Signal</h1>
+      <p class="dek">Calcutta, 1895. The fastest message on earth moves at the speed of a telegraph clerk — until a professor makes it move at the speed of light, and refuses to charge for it.</p>
+      <hr class="rule" />
+      <div class="prose">
+        <p class="beat">Jagadish Chandra Bose didn't work for the British.</p>
+        <p class="beat">He worked for India and let the British sign the cheques.</p>
+
+        <p>
+          A colony ships raw material out and buys finished goods back. Bose ran the trade in reverse —
+          British salary in, finished science out, India's name on the box. They gave him a professorship
+          at Presidency College with unequal pay and no laboratory, and he answered the way a builder
+          answers: the first machine he made was the workshop that made the machines.
+        </p>
+
+        <p class="beat">Then, 1895. A public lecture in Calcutta.</p>
+        <p class="beat">He sends an electric wave through solid walls, across the room, no wire anywhere.</p>
+        <p class="beat">Two years before Marconi does it in public.</p>
+
+        <p>
+          <em>The Electrician</em>, London, December 1895, reads the work and names exactly what it means:
+          signalling through space. The wave is real, the apparatus is his, the priority is on the record.
+          And now watch what he does with it — because this is the part no founder today can digest.
+          He takes one patent in his life, the 1904 galena detector, the first US patent ever granted to
+          an Indian — and lets it lapse.
+        </p>
+
+        <p class="beat">Marconi took the detector and took the fortune.</p>
+        <p class="beat">Bose took the fortune he never collected and turned it into an institute.</p>
+
+        <p>
+          Because a man is only colonised the day he agrees to build by instruction. Bose built by design —
+          and the design was never the radio. The radio was one crop. The design was the farm: the students,
+          the instruments, the fort on Calcutta soil that would still be raising scientists a hundred years
+          after the wave crossed that room. Of course he let the patent go. You don't sell the seed corn.
+        </p>
+      </div>
+      <p class="sourceline">
+        Sources on record: Geddes, <em>The Life and Work of Sir Jagadis C. Bose</em> (1920) ·
+        <em>The Electrician</em>, December 1895 · US patent, 1904 (galena detector), later lapsed.
+        The show's readings, where they appear, are declared as readings — never as record.
+      </p>
+    </article>
+  </main>
+</Base>

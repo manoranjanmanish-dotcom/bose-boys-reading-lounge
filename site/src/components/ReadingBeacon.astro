@@ -74,10 +74,12 @@ const { unitId, topic = '', endpoint = '/api/events' } = Astro.props;
     if (queue.length === 0) return;
     const batch = queue.splice(0, 25);
     const payload = JSON.stringify({ device_id: deviceId, session_id: sessionId, events: batch });
+    // Plain-string bodies ride as text/plain (CORS-safelisted): no preflight,
+    // and delivery survives even strict response checks. Worker parses JSON regardless.
     if (useBeacon && navigator.sendBeacon) {
-      navigator.sendBeacon(endpoint, new Blob([payload], { type: 'application/json' }));
+      navigator.sendBeacon(endpoint, payload);
     } else {
-      fetch(endpoint, { method: 'POST', headers: { 'content-type': 'application/json' }, body: payload, keepalive: true })
+      fetch(endpoint, { method: 'POST', body: payload, keepalive: true })
         .catch(() => { queue.unshift(...batch); });
     }
   }

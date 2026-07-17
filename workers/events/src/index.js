@@ -25,25 +25,32 @@ const MAX_BATCH = 25;
 const MAX_META_BYTES = 2048;
 const CLOCK_SKEW_MS = 48 * 3600 * 1000; // client_ts sanity window
 
-function cors(env, extra = {}) {
+function cors(env, request, extra = {}) {
+  // sendBeacon is credentialed: a wildcard ACAO fails the check, so echo the
+  // caller's origin when policy is open, pin it when ALLOWED_ORIGIN is set.
+  const origin = request.headers.get('Origin');
+  const allowed = env.ALLOWED_ORIGIN || '*';
+  const acao = allowed === '*' ? origin || '*' : allowed;
   return {
-    'Access-Control-Allow-Origin': env.ALLOWED_ORIGIN || '*',
+    'Access-Control-Allow-Origin': acao,
+    'Access-Control-Allow-Credentials': 'true',
     'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
     'Access-Control-Allow-Headers': 'content-type',
     'Access-Control-Max-Age': '86400',
+    'Vary': 'Origin',
     ...extra,
   };
 }
 
-function json(env, body, status = 200) {
+function json(env, request, body, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: cors(env, { 'content-type': 'application/json' }),
+    headers: cors(env, request, { "content-type": "application/json" }),
   });
 }
 
-function bad(env, msg) {
-  return json(env, { ok: false, error: msg }, 400);
+function bad(env, request, msg) {
+  return json(env, request, { ok: false, error: msg }, 400);
 }
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -106,7 +113,7 @@ export default {
     const url = new URL(request.url);
 
     if (request.method === 'OPTIONS') {
-      return new Response(null, { status: 204, headers: cors(env) });
+      return new Response(null, { status: 204, headers: cors(env, request) });
     }
 
     if (request.method === 'GET' && url.pathname === '/api/health') {
@@ -115,7 +122,7 @@ export default {
         const r = await env.DB.prepare('SELECT MAX(version) AS v FROM schema_meta').first();
         schema = r ? r.v : null;
       } catch (_) { /* schema not applied yet */ }
-      return json(env, { ok: true, ts: Date.now(), schema });
+      return json(env, request, { ok: true, ts: Date.now(), schema });
     }
 
     if (request.method === 'POST' && url.pathname === '/api/events') {
@@ -123,19 +130,19 @@ export default {
       try {
         body = await request.json();
       } catch (_) {
-        return bad(env, 'invalid JSON');
+        return bad(env, request, 'invalid JSON');
       }
       const now = Date.now();
       const err = validateBeacon(body, now);
-      if (err) return bad(env, err);
+      if (err) return bad(env, request, err);
       try {
         const n = await ingest(env, body, now);
-        return json(env, { ok: true, ingested: n });
+        return json(env, request, { ok: true, ingested: n });
       } catch (e) {
-        return json(env, { ok: false, error: 'ingest_failed' }, 500);
+        return json(env, request, { ok: false, error: 'ingest_failed' }, 500);
       }
     }
 
-    return json(env, { ok: false, error: 'not_found' }, 404);
+    return json(env, request, { ok: false, error: 'not_found' }, 404);
   },
 };

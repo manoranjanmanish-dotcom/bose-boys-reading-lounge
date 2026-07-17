@@ -1,0 +1,104 @@
+/* BOSE BOYS · reading lounge · global register
+   Ground: near-black. Ink: bone. Accent: oxidised brass. */
+
+:root {
+  --ground: #101112;
+  --ground-raised: #17181a;
+  --ink: #e8e2d6;
+  --ink-dim: #9a948a;
+  --brass: #b08d57;
+  --brass-bright: #d4af7a;
+  --rule: #2a2b2e;
+  --measure: 68ch;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .display {
+  font-family: 'Fraunces', 'Newsreader', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+}
+
+a { color: var(--brass-bright); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
+
+/* masthead */
+.masthead {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding: 1.5rem 0; border-bottom: 1px solid var(--rule);
+}
+.masthead .mark {
+  font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.05rem;
+  letter-spacing: 0.28em; text-transform: uppercase; color: var(--ink);
+}
+.masthead .mark span { color: var(--brass); }
+.masthead nav a { color: var(--ink-dim); font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; margin-left: 1.75rem; }
+.masthead nav a:hover { color: var(--brass-bright); text-decoration: none; }
+
+/* reveal on scroll — motion respectful */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* hero */
+.hero { padding: 7rem 0 5rem; }
+.hero .kicker {
+  color: var(--brass); font-family: 'Newsreader', serif; font-size: 0.95rem;
+  letter-spacing: 0.32em; text-transform: uppercase; margin-bottom: 1.75rem;
+}
+.hero h1 { font-size: clamp(2.6rem, 7vw, 5.2rem); max-width: 18ch; }
+.hero .lede { max-width: var(--measure); margin-top: 2.25rem; font-size: 1.25rem; color: var(--ink-dim); }
+.hero .lede strong { color: var(--ink); font-weight: 500; }
+
+/* episode card */
+.shelf { padding: 3rem 0 7rem; }
+.shelf .shelf-rule { border: 0; border-top: 1px solid var(--rule); margin-bottom: 3rem; }
+.card {
+  display: block; border: 1px solid var(--rule); background: var(--ground-raised);
+  padding: 2.5rem; max-width: 44rem; color: var(--ink);
+  transition: border-color 0.4s ease;
+}
+.card:hover { border-color: var(--brass); text-decoration: none; }
+.card .tag { color: var(--brass); font-size: 0.8rem; letter-spacing: 0.3em; text-transform: uppercase; }
+.card h2 { font-size: 2.2rem; margin: 0.9rem 0 1rem; }
+.card p { color: var(--ink-dim); max-width: 52ch; }
+.card .go { display: inline-block; margin-top: 1.5rem; color: var(--brass-bright); font-size: 0.95rem; letter-spacing: 0.06em; }
+
+/* episode page */
+.episode { padding: 5rem 0 6rem; }
+.episode .tag { color: var(--brass); font-size: 0.85rem; letter-spacing: 0.3em; text-transform: uppercase; }
+.episode h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); margin: 1.2rem 0 0.75rem; }
+.episode .dek { color: var(--ink-dim); font-size: 1.2rem; max-width: var(--measure); }
+.episode .rule { border: 0; border-top: 1px solid var(--rule); margin: 3rem 0; }
+.prose { max-width: var(--measure); }
+.prose p { margin-bottom: 1.6rem; }
+.prose .beat { margin-bottom: 0.4rem; }
+.prose .beat + p:not(.beat) { margin-top: 1.6rem; }
+.prose em { color: var(--brass-bright); font-style: italic; }
+.sourceline {
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule);
+  color: var(--ink-dim); font-size: 0.95rem; max-width: var(--measure);
+}
+
+footer.colophon {
+  border-top: 1px solid var(--rule); padding: 2.5rem 0 3.5rem;
+  color: var(--ink-dim); font-size: 0.9rem;
+}
