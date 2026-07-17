@@ -1,0 +1,11 @@
+name = "bose-boys-events"
+main = "src/index.js"
+compatibility_date = "2026-07-01"
+
+[vars]
+ALLOWED_ORIGIN = "*" # tighten to the site origin at deploy
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bose-boys-ledger"
+database_id = "a2ea0930-0c75-4d51-a8d8-1038bc12d5d2" # bose-boys-ledger · production · APAC (SIN)

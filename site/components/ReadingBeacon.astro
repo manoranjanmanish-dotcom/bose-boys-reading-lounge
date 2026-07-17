@@ -1,0 +1,90 @@
+---
+/**
+ * BOSE BOYS v-NEXT · P0 · ReadingBeacon
+ * Drop into any article/episode layout:
+ *   <ReadingBeacon unitId={entry.slug} topic={entry.data.course} />
+ * Invisible. Tracks engaged time (visibility-aware), scroll depth, completion.
+ * Batches to /api/events via sendBeacon on hide + every 30s.
+ * Respects Do-Not-Track and works fine with no account: device-scoped uuid.
+ */
+interface Props {
+  unitId: string;
+  topic?: string;
+  endpoint?: string;
+}
+const { unitId, topic = '', endpoint = '/api/events' } = Astro.props;
+---
+<script
+  is:inline
+  define:vars={{ unitId, topic, endpoint }}
+>
+(() => {
+  if (navigator.doNotTrack === '1') return;
+
+  const KEY = 'bb_device_id';
+  let deviceId = localStorage.getItem(KEY);
+  if (!deviceId) {
+    deviceId = crypto.randomUUID();
+    localStorage.setItem(KEY, deviceId);
+  }
+  const sessionId = crypto.randomUUID();
+
+  let queue = [{ type: 'page_view', unit_id: unitId, topic, ts: Date.now() }];
+  let engagedMs = 0;
+  let lastTick = document.visibilityState === 'visible' ? performance.now() : null;
+  let maxScroll = 0;
+  let completed = false;
+
+  const doc = document.documentElement;
+  function onScroll() {
+    const f = (window.scrollY + window.innerHeight) / doc.scrollHeight;
+    if (f > maxScroll) maxScroll = Math.min(1, f);
+    if (!completed && maxScroll >= 0.92) {
+      completed = true;
+      queue.push({ type: 'read_complete', unit_id: unitId, topic, value: 1, ts: Date.now() });
+    }
+  }
+
+  function onVisibility() {
+    if (document.visibilityState === 'visible') {
+      lastTick = performance.now();
+    } else {
+      if (lastTick != null) engagedMs += performance.now() - lastTick;
+      lastTick = null;
+      flush(true);
+    }
+  }
+
+  function snapshot() {
+    if (lastTick != null) {
+      engagedMs += performance.now() - lastTick;
+      lastTick = performance.now();
+    }
+    if (engagedMs >= 1000) {
+      queue.push({ type: 'read_time', unit_id: unitId, topic, value: Math.round(engagedMs / 1000), ts: Date.now() });
+      engagedMs = 0;
+    }
+    if (maxScroll > 0) {
+      queue.push({ type: 'read_progress', unit_id: unitId, topic, value: Number(maxScroll.toFixed(3)), ts: Date.now() });
+    }
+  }
+
+  function flush(useBeacon = false) {
+    snapshot();
+    if (queue.length === 0) return;
+    const batch = queue.splice(0, 25);
+    const payload = JSON.stringify({ device_id: deviceId, session_id: sessionId, events: batch });
+    if (useBeacon && navigator.sendBeacon) {
+      navigator.sendBeacon(endpoint, new Blob([payload], { type: 'application/json' }));
+    } else {
+      fetch(endpoint, { method: 'POST', headers: { 'content-type': 'application/json' }, body: payload, keepalive: true })
+        .catch(() => { queue.unshift(...batch); });
+    }
+  }
+
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('visibilitychange', onVisibility);
+  addEventListener('pagehide', () => flush(true));
+  setInterval(() => flush(false), 30000);
+})();
+</script>
