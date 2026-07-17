@@ -108,6 +108,101 @@ async function ingest(env, body, now) {
   return body.events.length;
 }
 
+// ——— P1 · accounts ———
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const SESSION_TTL_MS = 90 * 24 * 3600 * 1000;
+
+function mintToken() {
+  const b = new Uint8Array(32);
+  crypto.getRandomValues(b);
+  return [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
+}
+
+async function sessionUser(env, request) {
+  const auth = request.headers.get('Authorization') || '';
+  const token = auth.startsWith('Bearer ') ? auth.slice(7) : null;
+  if (!token || token.length !== 64) return null;
+  const row = await env.DB.prepare(
+    `SELECT s.token, s.expires_at, u.id, u.display_name, u.email, u.email_verified, u.created_at
+     FROM sessions s JOIN users u ON u.id = s.user_id
+     WHERE s.token = ?1 AND s.expires_at > ?2`
+  ).bind(token, Date.now()).first();
+  return row || null;
+}
+
+async function register(env, request) {
+  let body;
+  try { body = await request.json(); } catch (_) { return bad(env, request, 'invalid JSON'); }
+  const { device_id, display_name, email } = body || {};
+  if (typeof device_id !== 'string' || !UUID_RE.test(device_id)) return bad(env, request, 'device_id must be a uuid');
+  if (typeof display_name !== 'string' || display_name.trim().length < 2 || display_name.trim().length > 40)
+    return bad(env, request, 'display_name must be 2-40 characters');
+  if (email != null && (typeof email !== 'string' || !EMAIL_RE.test(email) || email.length > 254))
+    return bad(env, request, 'email invalid');
+  const now = Date.now();
+  const name = display_name.trim();
+
+  // device already claimed → log back into that account
+  const dev = await env.DB.prepare('SELECT user_id FROM devices WHERE id = ?1').bind(device_id).first();
+  let userId = dev && dev.user_id;
+
+  if (!userId) {
+    if (email) {
+      const dupe = await env.DB.prepare('SELECT id FROM users WHERE email = ?1').bind(email).first();
+      if (dupe) {
+        // same email, new device → attach device to the existing account
+        userId = dupe.id;
+      }
+    }
+    if (!userId) {
+      userId = crypto.randomUUID();
+      await env.DB.prepare(
+        'INSERT INTO users (id, email, display_name, created_at) VALUES (?1, ?2, ?3, ?4)'
+      ).bind(userId, email || null, name, now).run();
+    }
+    await env.DB.prepare(
+      `INSERT INTO devices (id, user_id, first_seen, last_seen) VALUES (?1, ?2, ?3, ?3)
+       ON CONFLICT(id) DO UPDATE SET user_id = ?2, last_seen = ?3`
+    ).bind(device_id, userId, now).run();
+  }
+
+  const token = mintToken();
+  await env.DB.prepare(
+    'INSERT INTO sessions (token, user_id, created_at, expires_at) VALUES (?1, ?2, ?3, ?4)'
+  ).bind(token, userId, now, now + SESSION_TTL_MS).run();
+
+  const user = await env.DB.prepare(
+    'SELECT id, display_name, email, email_verified, created_at FROM users WHERE id = ?1'
+  ).bind(userId).first();
+  return json(env, request, { ok: true, token, user });
+}
+
+async function me(env, request) {
+  const s = await sessionUser(env, request);
+  if (!s) return json(env, request, { ok: false, error: 'unauthorized' }, 401);
+  const stats = await env.DB.prepare(
+    `SELECT
+       COALESCE(SUM(CASE WHEN type='read_time' THEN value END), 0) AS reading_seconds,
+       COUNT(DISTINCT CASE WHEN type='read_complete' THEN unit_id END) AS units_completed,
+       COUNT(DISTINCT date(server_ts/1000, 'unixepoch')) AS active_days
+     FROM events
+     WHERE device_id IN (SELECT id FROM devices WHERE user_id = ?1) OR user_id = ?1`
+  ).bind(s.id).first();
+  return json(env, request, {
+    ok: true,
+    user: { id: s.id, display_name: s.display_name, email: s.email, email_verified: s.email_verified, created_at: s.created_at },
+    stats,
+  });
+}
+
+async function logout(env, request) {
+  const auth = request.headers.get('Authorization') || '';
+  const token = auth.startsWith('Bearer ') ? auth.slice(7) : null;
+  if (token) await env.DB.prepare('DELETE FROM sessions WHERE token = ?1').bind(token).run();
+  return json(env, request, { ok: true });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -115,6 +210,10 @@ export default {
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: cors(env, request) });
     }
+
+    if (request.method === 'POST' && url.pathname === '/api/auth/register') return register(env, request);
+    if (request.method === 'GET' && url.pathname === '/api/me') return me(env, request);
+    if (request.method === 'POST' && url.pathname === '/api/auth/logout') return logout(env, request);
 
     if (request.method === 'GET' && url.pathname === '/api/health') {
       let schema = null;
