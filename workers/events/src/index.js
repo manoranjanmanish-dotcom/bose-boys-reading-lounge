@@ -203,6 +203,84 @@ async function logout(env, request) {
   return json(env, request, { ok: true });
 }
 
+// ——— P2/T3 · quizzes ———
+
+// Serve a quiz WITHOUT the correct answers or the source notes.
+async function serveQuiz(env, request, quizId) {
+  const row = await env.DB.prepare(
+    'SELECT quiz_id, unit_id, title, pass_pct, questions FROM quizzes WHERE quiz_id = ?1'
+  ).bind(quizId).first();
+  if (!row) return json(env, request, { ok: false, error: 'quiz_not_found' }, 404);
+  let questions;
+  try { questions = JSON.parse(row.questions); } catch (_) { return json(env, request, { ok: false, error: 'quiz_corrupt' }, 500); }
+  const safe = questions.map((q, i) => ({ i, q: q.q, options: q.options }));
+  return json(env, request, {
+    ok: true,
+    quiz: { quiz_id: row.quiz_id, unit_id: row.unit_id, title: row.title, pass_pct: row.pass_pct, questions: safe },
+  });
+}
+
+async function submitQuiz(env, request) {
+  let body;
+  try { body = await request.json(); } catch (_) { return bad(env, request, 'invalid JSON'); }
+  const { device_id, quiz_id, answers } = body || {};
+  if (typeof device_id !== 'string' || !UUID_RE.test(device_id)) return bad(env, request, 'device_id must be a uuid');
+  if (typeof quiz_id !== 'string' || quiz_id.length > 64) return bad(env, request, 'quiz_id invalid');
+  if (!Array.isArray(answers) || answers.length > 50) return bad(env, request, 'answers must be an array');
+
+  const row = await env.DB.prepare(
+    'SELECT quiz_id, unit_id, title, pass_pct, questions FROM quizzes WHERE quiz_id = ?1'
+  ).bind(quiz_id).first();
+  if (!row) return json(env, request, { ok: false, error: 'quiz_not_found' }, 404);
+  const questions = JSON.parse(row.questions);
+
+  // One scored attempt per device. If already attempted, return the stored result.
+  const prior = await env.DB.prepare(
+    'SELECT score, answers, created_at FROM quiz_results WHERE device_id = ?1 AND quiz_id = ?2'
+  ).bind(device_id, quiz_id).first();
+  if (prior) {
+    return json(env, request, {
+      ok: true, already_attempted: true,
+      score: prior.score, passed: prior.score >= row.pass_pct,
+      review: questions.map((q, i) => ({ i, correct: q.answer, source: q.source })),
+    });
+  }
+
+  // Server-side scoring — the client never held the answer key.
+  let correct = 0;
+  const perQ = questions.map((q, i) => {
+    const picked = answers[i];
+    const ok = picked === q.answer;
+    if (ok) correct++;
+    return { i, picked: picked ?? null, correct: q.answer, right: ok, source: q.source };
+  });
+  const score = questions.length ? correct / questions.length : 0;
+  const passed = score >= row.pass_pct;
+  const now = Date.now();
+
+  // resolve user (if the device is signed in) so quiz stats attach to the account
+  const dev = await env.DB.prepare('SELECT user_id FROM devices WHERE id = ?1').bind(device_id).first();
+  const userId = (dev && dev.user_id) || null;
+
+  await env.DB.batch([
+    env.DB.prepare(
+      `INSERT INTO quiz_results (user_id, device_id, quiz_id, unit_id, score, duration_ms, answers, created_at)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)`
+    ).bind(userId, device_id, quiz_id, row.unit_id, score, null, JSON.stringify(answers), now),
+    // funnel event so quiz completion feeds the Intent Score
+    env.DB.prepare(
+      `INSERT INTO events (device_id, user_id, session_id, type, unit_id, topic, value, meta, client_ts, server_ts)
+       VALUES (?1, ?2, NULL, 'quiz_complete', ?3, NULL, ?4, ?5, ?6, ?6)`
+    ).bind(device_id, userId, row.unit_id, score, JSON.stringify({ quiz_id }), now),
+  ]);
+
+  return json(env, request, {
+    ok: true, already_attempted: false,
+    score, correct_count: correct, total: questions.length, passed,
+    review: perQ,
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -214,6 +292,12 @@ export default {
     if (request.method === 'POST' && url.pathname === '/api/auth/register') return register(env, request);
     if (request.method === 'GET' && url.pathname === '/api/me') return me(env, request);
     if (request.method === 'POST' && url.pathname === '/api/auth/logout') return logout(env, request);
+
+    if (request.method === 'GET' && url.pathname.startsWith('/api/quiz/')) {
+      const quizId = decodeURIComponent(url.pathname.slice('/api/quiz/'.length));
+      if (quizId && quizId !== 'submit') return serveQuiz(env, request, quizId);
+    }
+    if (request.method === 'POST' && url.pathname === '/api/quiz/submit') return submitQuiz(env, request);
 
     if (request.method === 'GET' && url.pathname === '/api/health') {
       let schema = null;

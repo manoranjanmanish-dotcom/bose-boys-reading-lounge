@@ -1,0 +1,32 @@
+{
+  "quiz_id": "quiz-s1e3",
+  "unit_id": "s1e3-ocean-of-knowledge",
+  "title": "The Ocean of Knowledge",
+  "pass_pct": 0.75,
+  "questions": [
+    {
+      "q": "The honorific \"Vidyasagar\" — the title Ishwar Chandra earned — means what?",
+      "options": ["Ocean of Knowledge", "Teacher of the People", "Light of Bengal", "Keeper of the Law"],
+      "answer": 0,
+      "source": "S1 Research Dossier / databank: title 'Vidyasagar' = ocean of knowledge, earned 1839. [✅]"
+    },
+    {
+      "q": "In 1856 Vidyasagar drove which reform through into law?",
+      "options": ["The Hindu Widows' Remarriage Act", "The Abolition of Sati", "The Age of Consent Act", "The Bengal Tenancy Act"],
+      "answer": 0,
+      "source": "Dossier: Hindu Widows' Remarriage Act (Act XV, 26 July 1856). [✅]"
+    },
+    {
+      "q": "The orthodox counter-petition against his reform carried roughly how many times his own signatures?",
+      "options": ["About four times as many", "About the same number", "Half as many", "Ten times as many"],
+      "answer": 0,
+      "source": "Dossier + episode: counter-petition carried nearly four times his signatures; he won anyway. [✅]"
+    },
+    {
+      "q": "Which primer — still used to teach Bengali letters generations later — did he write?",
+      "options": ["Barnaparichay", "Gitanjali", "Meghnad Badh", "Anandamath"],
+      "answer": 0,
+      "source": "Databank/episode: Barnaparichay, his reform of the Bengali alphabet. [✅]"
+    }
+  ]
+}

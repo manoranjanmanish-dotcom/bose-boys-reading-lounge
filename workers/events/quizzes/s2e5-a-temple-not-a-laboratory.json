@@ -1,0 +1,32 @@
+{
+  "quiz_id": "quiz-s2e5",
+  "unit_id": "s2e5-a-temple-not-a-laboratory",
+  "title": "A Temple, Not a Laboratory",
+  "pass_pct": 0.75,
+  "questions": [
+    {
+      "q": "In which year did J.C. Bose found the Bose Institute and hand it to the nation?",
+      "options": ["1917", "1895", "1901", "1937"],
+      "answer": 0,
+      "source": "Geddes KB / handoff: Bose Institute dedicated 30 Nov 1917. [✅]"
+    },
+    {
+      "q": "What did Bose insist the Institute was — the distinction he called the whole point of his life?",
+      "options": ["A temple, not a laboratory", "A school, not a shrine", "A workshop, not a museum", "A fortress, not a farm"],
+      "answer": 0,
+      "source": "Episode/canon: he insisted it was 'not a laboratory but a temple.' [✅]"
+    },
+    {
+      "q": "On what personal occasion did he found it?",
+      "options": ["His birthday", "Independence Day", "The anniversary of his first experiment", "New Year's Day"],
+      "answer": 0,
+      "source": "Geddes KB: founded 30 Nov 1917 — his birthday (b. 30 Nov 1858). [✅]"
+    },
+    {
+      "q": "The founding fit a lifelong pattern of refusing to own his work. Earlier he had refused his unequal ___ and let his one ___ lapse.",
+      "options": ["salary; patent", "pension; prize", "title; degree", "grant; contract"],
+      "answer": 0,
+      "source": "Handoff correction: he filed one patent and let it lapse; protested/refused unequal salary. [✅]"
+    }
+  ]
+}

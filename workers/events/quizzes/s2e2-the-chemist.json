@@ -1,0 +1,32 @@
+{
+  "quiz_id": "quiz-s2e2",
+  "unit_id": "s2e2-the-chemist",
+  "title": "The Chemist Who Built a Factory",
+  "pass_pct": 0.75,
+  "questions": [
+    {
+      "q": "The stable compound P.C. Ray isolated — the one the textbooks said could not be made to sit still — was which?",
+      "options": ["Mercurous nitrite", "Ammonium nitrate", "Sodium thiosulphate", "Potassium ferricyanide"],
+      "answer": 0,
+      "source": "Dossier/KB: discovered the stable compound mercurous nitrite (1895), published 1896. [✅]"
+    },
+    {
+      "q": "What nickname did that work earn him among European chemists?",
+      "options": ["Master of Nitrites", "Father of Alkalis", "The Calcutta Alchemist", "Lord of Crystals"],
+      "answer": 0,
+      "source": "Dossier/KB: earned 'Master of Nitrites'; ~107–150 papers. [✅]"
+    },
+    {
+      "q": "He founded India's first pharmaceutical company with roughly how much starting capital?",
+      "options": ["₹700", "₹70,000", "₹7 lakh", "₹7"],
+      "answer": 0,
+      "source": "Dossier/episode: Bengal Chemical Works founded 1892 with ₹700. [✅]"
+    },
+    {
+      "q": "That company — India's pioneer indigenous pharmaceutical enterprise — was named what?",
+      "options": ["Bengal Chemical & Pharmaceutical Works", "Calcutta Drug Company", "Presidency Pharmaceuticals", "Ray & Sons Chemical"],
+      "answer": 0,
+      "source": "Dossier/KB: Bengal Chemical & Pharmaceutical Works, India's first pharmaceutical company. [✅]"
+    }
+  ]
+}
